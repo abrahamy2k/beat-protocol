@@ -1,0 +1,109 @@
+/*
+  Beat Protocol design tokens.
+  Source of truth: the Figma variable collections (Primitives, Color, Size, Typography).
+  Primitives are raw values. Semantic tokens alias primitives and are what components use.
+*/
+
+:root {
+  /* Primitives: ink */
+  --ink-950: #03040f;
+  --ink-900: #101029;
+  --ink-800: #1b1c3a;
+  --ink-700: #26274d;
+  --ink-600: #303156;
+
+  /* Primitives: lavender */
+  --lavender-500: #6a6a9f;
+  --lavender-400: #8585bd;
+  --lavender-350: #9ca2c2;
+  --lavender-300: #a9a9d6;
+
+  /* Primitives: bone */
+  --bone-100: #e8e8e8;
+  --bone-50: #f9fafb;
+
+  /* Primitives: lime */
+  --lime-400: #d0f78a;
+  --lime-500: #b5ea5b;
+  --lime-600: #9bd13f;
+
+  /* Primitives: feedback and accent */
+  --green-500: #2dbd85;
+  --red-500: #ff5c5c;
+  --amber-500: #ffc53d;
+  --blue-500: #4764ff;
+
+  /* Semantic: background */
+  --color-bg-canvas: var(--ink-950);
+  --color-bg-surface: var(--ink-900);
+  --color-bg-raised: var(--ink-800);
+  --color-bg-field: var(--ink-600);
+  --color-bg-chip: var(--ink-600);
+  --color-overlay: rgb(3 4 15 / 0.72);
+
+  /* Semantic: border */
+  --color-border-default: var(--ink-700);
+  --color-border-strong: var(--lavender-400);
+
+  /* Semantic: text */
+  --color-text-primary: var(--bone-100);
+  --color-text-secondary: var(--lavender-400);
+  --color-text-tertiary: var(--lavender-500);
+  --color-text-placeholder: var(--lavender-350);
+  --color-text-on-accent: var(--ink-950);
+
+  /* Semantic: accent */
+  --color-accent-primary: var(--lime-500);
+  --color-accent-primary-hover: var(--lime-400);
+  --color-accent-primary-pressed: var(--lime-600);
+  --color-accent-secondary: var(--blue-500);
+
+  /* Semantic: feedback and chart */
+  --color-feedback-positive: var(--green-500);
+  --color-feedback-negative: var(--red-500);
+  --color-feedback-warning: var(--amber-500);
+  --color-chart-up: var(--green-500);
+  --color-chart-down: var(--red-500);
+
+  /* Size: spacing */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* Size: radius */
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* Size: border width */
+  --border-width-default: 1px;
+  --border-width-strong: 2px;
+
+  /* Typography: families. Swap --font-display to "PP Monument Extended" once the licensed files are added. */
+  --font-display: "Unbounded Variable", "Unbounded", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-data: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  /* Effects */
+  --shadow-hard-sm: 4px 4px 0 0 var(--bone-100);
+  --shadow-hard-lg: 8px 8px 0 0 var(--lime-500);
+
+  /* Layout */
+  --layout-rail: 100px;
+  --layout-topbar: 64px;
+  --layout-panel: 360px;
+  --layout-margin: 48px;
+}
