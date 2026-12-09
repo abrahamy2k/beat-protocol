@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Beat Protocol
 
-## Getting Started
+A DeFi app concept I designed and am now building for real. The idea behind it is simple: you should see the rate, the term and the risk before you sign anything.
 
-First, run the development server:
+It covers staking, a structured USDC vault, liquidity pools and a BEAT/USDC swap. This is a concept project. The token, the numbers and the wallet are all made up.
+
+## Running it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it's put together
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js (App Router), React and TypeScript
+- Tailwind CSS on top of my own design tokens
 
-## Learn More
+The tokens come straight from the Figma file and live in `src/styles`:
 
-To learn more about Next.js, take a look at the following resources:
+| File | What's in it |
+| --- | --- |
+| `tokens.css` | Colors, spacing, radius and font families |
+| `typography.css` | One class per text style (`t-display-lg`, `t-data-md` and so on) |
+| `src/app/globals.css` | Maps the tokens to Tailwind utilities like `bg-surface` or `rounded-lg` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+A few rules I keep across the whole UI:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Lime is the only saturated fill. Buy and sell borrow the chart colors.
+- Display type is for titles, main buttons and panel labels. Nothing else.
+- Numbers are set in mono with tabular figures. Decimals and units are dimmed.
+- Surfaces are filled and rounded, no outlines. Hairlines are only for dividers.
 
-## Deploy on Vercel
+## Fonts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The display typeface in the design is PP Monument Extended. I can't ship those files in this repo, so the app falls back to Unbounded. If you have a license, drop the files in `public/fonts`, add the `@font-face` rules and point `--font-display` to it in `src/styles/tokens.css`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Status
+
+Work in progress. Tokens and the base layout are in. Next up: the landing, the swap with a live quote, staking, and the animated charts.
+
+## Author
+
+Designed and built by Abraham Gómez. More of my work at [abrahamux.com](https://abrahamux.com).
