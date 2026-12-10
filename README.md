@@ -17,6 +17,7 @@ Then open http://localhost:3000.
 
 - Next.js (App Router), React and TypeScript
 - Tailwind CSS on top of my own design tokens
+- D3 for the chart math, Motion for the animation
 
 The tokens come straight from the Figma file and live in `src/styles`:
 
@@ -39,7 +40,7 @@ The display typeface in the design is PP Monument Extended. I can't ship those f
 
 ## Status
 
-Work in progress. Tokens and the base layout are in. Next up: the landing, the swap with a live quote, staking, and the animated charts.
+Work in progress. Tokens and the base layout are in, and the first animated chart lives at `/lab/chart`. Next up: the landing, the swap with a live quote and staking.
 
 ## Author
 
