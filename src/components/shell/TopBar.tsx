@@ -1,7 +1,5 @@
-import { CopyIcon } from "@/components/ui/icons";
 import { MobileTopBar } from "./MobileTopBar";
-import { WalletAvatar } from "@/components/ui/WalletAvatar";
-import { shortAddress, WALLET_ADDRESS } from "@/lib/wallet";
+import { WalletChip } from "@/components/wallet/WalletChip";
 
 export function TopBar({ parent, current }: { parent: string; current: string }) {
   return (
@@ -15,11 +13,7 @@ export function TopBar({ parent, current }: { parent: string; current: string })
           {current}
         </span>
       </nav>
-      <button type="button" className="hidden h-10 shrink-0 items-center gap-2 rounded-sm bg-raised px-3 text-primary md:flex" aria-label="Wallet 0x009e…f22d, copy address">
-        <WalletAvatar address={WALLET_ADDRESS} size={20} />
-        <span className="t-data-md">{shortAddress(WALLET_ADDRESS)}</span>
-        <CopyIcon size={16} />
-      </button>
+      <WalletChip className="hidden md:flex" />
       </div>
     </header>
   );

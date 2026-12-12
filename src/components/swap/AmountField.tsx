@@ -12,6 +12,8 @@ type Props = {
   token: TokenSymbol | "TIER";
   balance: number;
   balanceLabel?: string;
+  /** Hide the balance and its chips, for a disconnected wallet. */
+  hideBalance?: boolean;
   usdValue: number;
   /** Editable field: raw text the user typed. */
   value?: string;
@@ -28,7 +30,7 @@ function amountSize(chars: number) {
   return Math.max(16, Math.floor(165 / (0.6 * chars)));
 }
 
-export function AmountField({ label, token, balance, balanceLabel = "Balance", usdValue, value, onChange, output, error, disabled }: Props) {
+export function AmountField({ label, token, balance, balanceLabel = "Balance", hideBalance, usdValue, value, onChange, output, error, disabled }: Props) {
   const id = useId();
   const [focused, setFocused] = useState(false);
   const editable = onChange !== undefined;
@@ -99,7 +101,7 @@ export function AmountField({ label, token, balance, balanceLabel = "Balance", u
         )}
         <div className="flex h-5 items-center justify-between gap-2">
           <span className="t-body-sm text-secondary">{balanceLabel}</span>
-          <span className="flex items-center gap-2">
+          <span className={hideBalance ? "hidden" : "flex items-center gap-2"}>
             <span className="t-data-sm text-primary">
               {formatNumber(balance, 2, 5)} {token}
             </span>

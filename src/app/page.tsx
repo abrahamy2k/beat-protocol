@@ -87,7 +87,7 @@ export default function Home() {
             ))}
           </ul>
           <div className="flex items-center gap-4">
-            <ButtonLink href={APP} variant="ghost" className="hidden sm:flex">
+            <ButtonLink href="/trade/swap?connect=1" variant="ghost" className="hidden sm:flex">
               Connect
             </ButtonLink>
             <ButtonLink href={APP} className="h-10 px-4 md:h-12 md:px-6">

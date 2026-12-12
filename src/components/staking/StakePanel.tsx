@@ -14,6 +14,7 @@ import { COOLDOWN_DAYS, MIN_STAKE, NETWORKS, type NetworkId } from "@/lib/stakin
 import { INITIAL_BALANCES, NETWORK_FEE_USD, USD_PRICE } from "@/lib/swap";
 import { useReducedMotion } from "@/lib/use-media-query";
 import { useStake } from "./StakeContext";
+import { useWallet } from "@/components/wallet/WalletContext";
 
 const TABS = ["Stake", "Unstake"] as const;
 // The demo runs on a fixed day so the dates match the rest of the product.
@@ -33,6 +34,7 @@ function Beat({ value, decimals = 2 }: { value: number; decimals?: number }) {
 
 export function StakePanel() {
   const reduceMotion = useReducedMotion();
+  const { connected, openConnect } = useWallet();
   const { network, setNetwork } = useStake();
   const [tab, setTab] = useState<Tab>("Stake");
   const [amount, setAmount] = useState("2500");
@@ -48,13 +50,13 @@ export function StakePanel() {
   const unstakeValue = Number(unstakeAmount) || 0;
 
   const stakeError =
-    value > balance ? `Insufficient BEAT. Balance: ${formatNumber(balance, 2, 5)} BEAT` : value > 0 && value < MIN_STAKE ? `Minimum stake is ${MIN_STAKE} BEAT` : undefined;
+    connected && value > balance ? `Insufficient BEAT. Balance: ${formatNumber(balance, 2, 5)} BEAT` : value > 0 && value < MIN_STAKE ? `Minimum stake is ${MIN_STAKE} BEAT` : undefined;
   const unstakeError = unstakeValue > staked ? `You have ${formatNumber(staked)} BEAT staked` : undefined;
 
   const stakeCta =
     value <= 0
       ? { label: "Enter amount", disabled: true }
-      : value > balance
+      : connected && value > balance
         ? { label: "Insufficient BEAT", disabled: true }
         : value < MIN_STAKE
           ? { label: "Below minimum", disabled: true }
@@ -175,6 +177,8 @@ export function StakePanel() {
                     label="Amount"
                     token="BEAT"
                     balance={balance}
+                    balanceLabel={connected ? "Balance" : "Connect to see balance"}
+                    hideBalance={!connected}
                     usdValue={value * USD_PRICE.BEAT}
                     value={amount}
                     onChange={setAmount}
@@ -265,9 +269,13 @@ export function StakePanel() {
               {tab === "Stake" && (
                 <>
                   <Alert title={`Unstaking takes ${COOLDOWN_DAYS} days`}>During the cooldown your BEAT earns no rewards and cannot be moved.</Alert>
-                  <Button disabled={stakeCta.disabled} onClick={stake} aria-busy={busy}>
-                    {stakeCta.label}
-                  </Button>
+                  {connected ? (
+                    <Button disabled={stakeCta.disabled} onClick={stake} aria-busy={busy}>
+                      {stakeCta.label}
+                    </Button>
+                  ) : (
+                    <Button onClick={openConnect}>Connect wallet</Button>
+                  )}
                 </>
               )}
               {tab === "Unstake" && cooling <= 0 && (

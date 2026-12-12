@@ -12,6 +12,7 @@ import { Segmented } from "@/components/ui/Segmented";
 import { SummaryRow as Row } from "@/components/ui/SummaryRow";
 import { formatNumber, formatUsd } from "@/lib/format";
 import { NETWORK_FEE_USD } from "@/lib/swap";
+import { useWallet } from "@/components/wallet/WalletContext";
 
 const SHARE_PRICE = 2.47;
 const MIN_DEPOSIT = 10;
@@ -22,6 +23,7 @@ type Step = "idle" | "approving" | "approved" | "depositing" | "success";
 
 export function DepositPanel() {
   const reduceMotion = useReducedMotion();
+  const { connected, openConnect } = useWallet();
   const [tab, setTab] = useState<Tab>("Deposit");
   const [amount, setAmount] = useState("5000");
   const [usdc, setUsdc] = useState(46553.9);
@@ -32,7 +34,7 @@ export function DepositPanel() {
   const value = Number(amount) || 0;
   const tier = value / SHARE_PRICE;
   const empty = value <= 0;
-  const insufficient = value > usdc;
+  const insufficient = connected && value > usdc;
   const belowMin = !empty && value < MIN_DEPOSIT;
   const busy = step === "approving" || step === "depositing";
   const approved = step === "approved" || step === "depositing";
@@ -132,7 +134,7 @@ export function DepositPanel() {
 
               {tab === "Deposit" ? (
                 <>
-                  <AmountField label="Amount" token="USDC" balance={usdc} usdValue={value} value={amount} onChange={setAmount} disabled={busy} error={error} />
+                  <AmountField label="Amount" token="USDC" balance={usdc} balanceLabel={connected ? "Balance" : "Connect to see balance"} hideBalance={!connected} usdValue={value} value={amount} onChange={setAmount} disabled={busy} error={error} />
                   <dl className="flex flex-col gap-3">
                     <Row label="You'll get" info>
                       {formatNumber(tier)} <span className="text-secondary">TIER</span>
@@ -196,9 +198,13 @@ export function DepositPanel() {
                     </ol>
                   )}
                   <Alert title="Locked until maturity">No withdrawals before maturity, 45 to 60 days after you deposit.</Alert>
-                  <Button disabled={cta.disabled} onClick={submit} aria-busy={busy}>
-                    {cta.label}
-                  </Button>
+                  {connected ? (
+                    <Button disabled={cta.disabled} onClick={submit} aria-busy={busy}>
+                      {cta.label}
+                    </Button>
+                  ) : (
+                    <Button onClick={openConnect}>Connect wallet</Button>
+                  )}
                 </>
               ) : (
                 <>

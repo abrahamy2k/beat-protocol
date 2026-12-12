@@ -19,6 +19,7 @@ import {
 } from "@/lib/swap";
 import { SummaryRow as Row } from "@/components/ui/SummaryRow";
 import { AmountField } from "./AmountField";
+import { useWallet } from "@/components/wallet/WalletContext";
 
 type Status = "idle" | "pending" | "success";
 
@@ -26,6 +27,7 @@ type Receipt = { from: TokenSymbol; to: TokenSymbol; sold: number; bought: numbe
 
 export function SwapPanel() {
   const reduceMotion = useReducedMotion();
+  const { connected, openConnect } = useWallet();
   const [from, setFrom] = useState<TokenSymbol>("BEAT");
   const [amount, setAmount] = useState("1000");
   const [balances, setBalances] = useState(INITIAL_BALANCES);
@@ -38,7 +40,7 @@ export function SwapPanel() {
   const quote = useMemo(() => getQuote(from, amountIn), [from, amountIn]);
 
   const empty = amountIn <= 0;
-  const insufficient = amountIn > balances[from];
+  const insufficient = connected && amountIn > balances[from];
   const highImpact = !empty && quote.priceImpact > HIGH_IMPACT;
   const pending = status === "pending";
 
@@ -124,6 +126,8 @@ export function SwapPanel() {
             <div className="flex flex-col gap-4 p-4">
               <AmountField
                 label="Sell"
+                balanceLabel={connected ? "Balance" : "Connect to see balance"}
+                hideBalance={!connected}
                 token={from}
                 balance={balances[from]}
                 usdValue={amountIn * USD_PRICE[from]}
@@ -147,7 +151,7 @@ export function SwapPanel() {
                 </motion.button>
               </div>
 
-              <AmountField label="Buy" token={to} balance={balances[to]} usdValue={quote.amountOut * USD_PRICE[to]} output={quote.amountOut} />
+              <AmountField label="Buy" balanceLabel={connected ? "Balance" : "Connect to see balance"} hideBalance={!connected} token={to} balance={balances[to]} usdValue={quote.amountOut * USD_PRICE[to]} output={quote.amountOut} />
 
               <dl className="flex flex-col gap-3">
                 <Row label="Rate">
@@ -194,10 +198,14 @@ export function SwapPanel() {
                   </div>
                 </div>
               )}
-              <Button variant={highImpact && !insufficient ? "danger" : "primary"} disabled={cta.disabled} onClick={submit} aria-busy={pending}>
-                {cta.label}
-                {pending && <PulseDots />}
-              </Button>
+              {connected ? (
+                <Button variant={highImpact && !insufficient ? "danger" : "primary"} disabled={cta.disabled} onClick={submit} aria-busy={pending}>
+                  {cta.label}
+                  {pending && <PulseDots />}
+                </Button>
+              ) : (
+                <Button onClick={openConnect}>Connect wallet</Button>
+              )}
             </div>
           </motion.div>
         )}
