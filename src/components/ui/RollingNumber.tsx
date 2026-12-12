@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
+import { animate, useMotionValue, useMotionValueEvent } from "motion/react";
+import { useReducedMotion } from "@/lib/use-media-query";
 import { splitDecimals } from "@/lib/format";
 
 type Props = {
@@ -15,7 +16,7 @@ type Props = {
 };
 
 export function RollingNumber({ value, decimals = 2, prefix = "", duration = 0.45, className, dimClassName = "text-secondary" }: Props) {
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = useReducedMotion();
   const motionValue = useMotionValue(value);
   const intRef = useRef<HTMLSpanElement>(null);
   const decRef = useRef<HTMLSpanElement>(null);

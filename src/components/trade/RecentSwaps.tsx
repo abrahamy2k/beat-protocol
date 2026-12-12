@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-media-query";
 import { formatNumber } from "@/lib/format";
 
 type Trade = { id: number; time: string; side: "Buy" | "Sell"; price: number; amount: number };
@@ -37,7 +38,7 @@ function clock(base: string, seconds: number) {
 }
 
 export function RecentSwaps() {
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = useReducedMotion();
   const [trades, setTrades] = useState(SEED);
 
   useEffect(() => {

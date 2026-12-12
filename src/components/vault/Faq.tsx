@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-media-query";
 import { ChevronDownIcon } from "@/components/ui/icons";
 
 type Item = { question: string; answer: string };
 
 export function Faq({ items }: { items: Item[] }) {
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState<number | null>(0);
 
   return (

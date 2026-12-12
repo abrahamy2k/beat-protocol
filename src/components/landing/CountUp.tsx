@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, useInView, useReducedMotion } from "motion/react";
+import { animate, useInView } from "motion/react";
+import { useReducedMotion } from "@/lib/use-media-query";
 
 type Props = { value: number; decimals?: number; prefix?: string };
 
@@ -9,13 +10,18 @@ type Props = { value: number; decimals?: number; prefix?: string };
 export function CountUp({ value, decimals = 2, prefix = "" }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = useReducedMotion();
   const armed = useRef(false);
   const format = (n: number) => `${prefix}${n.toFixed(decimals)}`;
 
   useEffect(() => {
     const node = ref.current;
-    if (!node || reduceMotion) return;
+    if (!node) return;
+    if (reduceMotion) {
+      armed.current = false;
+      node.textContent = format(value);
+      return;
+    }
     // Only reset numbers that are still below the fold, so nothing visible jumps.
     if (node.getBoundingClientRect().top > window.innerHeight) {
       armed.current = true;
