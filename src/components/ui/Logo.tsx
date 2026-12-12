@@ -14,3 +14,13 @@ export function LogoMark({ size = 32 }: { size?: number }) {
     </svg>
   );
 }
+
+/** Mark plus wordmark, for the site header and footer. */
+export function Logo() {
+  return (
+    <span className="flex items-center gap-2.5">
+      <LogoMark />
+      <span className="font-display text-[22px] font-black leading-none tracking-[-0.01em] text-primary">BEAT</span>
+    </span>
+  );
+}

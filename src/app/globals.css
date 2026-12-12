@@ -56,3 +56,71 @@ body {
   outline: var(--border-width-strong) solid var(--color-accent-primary);
   outline-offset: 2px;
 }
+
+/* Landing motion. CSS only, so the page reads the same before the scripts load. */
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-sweep {
+  from {
+    mask-position: 150% 0;
+  }
+  to {
+    mask-position: -50% 0;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.rise {
+  display: block;
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pulse-sweep {
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.28) 0%, rgb(0 0 0 / 0.28) 35%, #000 50%, rgb(0 0 0 / 0.28) 65%, rgb(0 0 0 / 0.28) 100%);
+  mask-size: 200% 100%;
+  animation: pulse-sweep 2.4s linear infinite;
+}
+
+.marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .fade-up,
+  .marquee {
+    animation: none;
+  }
+
+  .pulse-sweep {
+    animation: none;
+    mask-image: none;
+  }
+}
