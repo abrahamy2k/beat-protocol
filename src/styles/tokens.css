@@ -92,8 +92,8 @@
   --border-width-default: 1px;
   --border-width-strong: 2px;
 
-  /* Typography: families. Swap --font-display to "PP Monument Extended" once the licensed files are added. */
-  --font-display: "Unbounded Variable", "Unbounded", system-ui, sans-serif;
+  /* Typography: families. The display face is loaded in app/layout.tsx. */
+  --font-display: var(--font-monument), system-ui, sans-serif;
   --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-data: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
