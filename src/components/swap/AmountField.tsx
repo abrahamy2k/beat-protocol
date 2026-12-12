@@ -9,8 +9,9 @@ import { sanitizeAmount, type TokenSymbol } from "@/lib/swap";
 
 type Props = {
   label: string;
-  token: TokenSymbol;
+  token: TokenSymbol | "TIER";
   balance: number;
+  balanceLabel?: string;
   usdValue: number;
   /** Editable field: raw text the user typed. */
   value?: string;
@@ -21,7 +22,7 @@ type Props = {
   disabled?: boolean;
 };
 
-export function AmountField({ label, token, balance, usdValue, value, onChange, output, error, disabled }: Props) {
+export function AmountField({ label, token, balance, balanceLabel = "Balance", usdValue, value, onChange, output, error, disabled }: Props) {
   const id = useId();
   const [focused, setFocused] = useState(false);
   const editable = onChange !== undefined;
@@ -89,7 +90,7 @@ export function AmountField({ label, token, balance, usdValue, value, onChange, 
           </span>
         )}
         <div className="flex h-5 items-center justify-between gap-2">
-          <span className="t-body-sm text-secondary">Balance</span>
+          <span className="t-body-sm text-secondary">{balanceLabel}</span>
           <span className="flex items-center gap-2">
             <span className="t-data-sm text-primary">
               {formatNumber(balance, 2, 5)} {token}

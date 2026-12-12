@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/Button";
-import { CheckIcon, ExternalIcon, InfoIcon, RefreshIcon, SettingsIcon, SwapVerticalIcon, WarningIcon } from "@/components/ui/icons";
+import { CheckIcon, ExternalIcon, RefreshIcon, SettingsIcon, SwapVerticalIcon, WarningIcon } from "@/components/ui/icons";
 import { formatNumber, formatPercent, formatUsd } from "@/lib/format";
 import {
   HIGH_IMPACT,
@@ -16,23 +16,12 @@ import {
   other,
   type TokenSymbol,
 } from "@/lib/swap";
+import { SummaryRow as Row } from "@/components/ui/SummaryRow";
 import { AmountField } from "./AmountField";
 
 type Status = "idle" | "pending" | "success";
 
 type Receipt = { from: TokenSymbol; to: TokenSymbol; sold: number; bought: number };
-
-function Row({ label, info, children }: { label: string; info?: boolean; children: React.ReactNode }) {
-  return (
-    <div className="flex items-center justify-between gap-2">
-      <dt className="t-body-sm flex items-center gap-1.5 text-secondary">
-        {label}
-        {info && <InfoIcon size={14} />}
-      </dt>
-      <dd className="t-data-sm text-primary">{children}</dd>
-    </div>
-  );
-}
 
 export function SwapPanel() {
   const reduceMotion = useReducedMotion() ?? false;
