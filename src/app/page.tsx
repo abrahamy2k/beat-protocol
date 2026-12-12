@@ -11,7 +11,7 @@ export default function Home() {
       </p>
       <div className="flex items-center gap-4">
         <a
-          href="#"
+          href="/trade/swap"
           className="t-button-lg rounded-sm bg-accent px-6 py-4 text-on-accent transition-colors hover:bg-accent-hover"
         >
           Launch app
