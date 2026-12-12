@@ -67,8 +67,8 @@ const RISKS = [
 ];
 
 const FEES = [
-  ["Management fee", "0.50% a year on deposits. Already inside the Est. APY."],
-  ["Performance fee", "10% of the base yield, taken at maturity."],
+  ["Management fee", "0.50% a year on deposits."],
+  ["Performance fee", "10% of the base yield, taken at maturity. Est. APY is shown after both fees."],
   ["Deposit and withdraw", "No protocol fee. You pay the network fee."],
   ["Vault contract", "0x71c4…a9d2 on ETH Mainnet. Verified source."],
   ["Audit", "Independent audit completed Nov 2026. No open critical findings."],
