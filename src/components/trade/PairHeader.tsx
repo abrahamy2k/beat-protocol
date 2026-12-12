@@ -15,7 +15,34 @@ export function PairHeader() {
   return (
     <header className="shrink-0">
       <MobileTopBar />
-      <div className="flex h-16 items-center gap-6 border-b border-line px-4 md:px-6">
+      {/* Phones: breadcrumb, title and a compact pair card. */}
+      <div className="flex flex-col gap-4 px-4 pb-2 pt-4 md:hidden">
+        <nav aria-label="Breadcrumb" className="t-label-md flex items-center gap-2">
+          <span className="text-secondary">Trade</span>
+          <span className="text-tertiary">/</span>
+          <span aria-current="page" className="text-primary">
+            Swap
+          </span>
+        </nav>
+        <h1 className="t-display-lg text-primary">Swap</h1>
+        <div className="flex items-center justify-between gap-4 rounded-lg bg-surface p-3">
+          <span className="flex items-center gap-3">
+            <TokenIcon symbol="BEAT" size={32} />
+            <span className="flex flex-col gap-0.5">
+              <span className="t-body-md text-primary">BEAT/USDC</span>
+              <span className="t-label-sm text-secondary">ETH Mainnet</span>
+            </span>
+          </span>
+          <span className="flex flex-col items-end gap-0.5">
+            <span className="t-data-md text-primary">$1.47</span>
+            <span className="t-label-sm text-positive">
+              +5.76% <span className="text-secondary">24h</span>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div className="hidden h-16 items-center gap-6 border-b border-line px-4 md:flex md:px-6">
       <button type="button" className="tap-target flex h-9 shrink-0 items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-3 text-primary">
         <TokenIcon symbol="BEAT" size={28} />
         <span className="t-label-display">BEAT/USDC</span>
