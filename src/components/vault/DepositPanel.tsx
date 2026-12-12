@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-media-query";
 import { AmountField } from "@/components/swap/AmountField";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
@@ -28,7 +29,7 @@ function EthIcon() {
 }
 
 export function DepositPanel() {
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = useReducedMotion();
   const [tab, setTab] = useState<Tab>("Deposit");
   const [amount, setAmount] = useState("5000");
   const [usdc, setUsdc] = useState(46553.9);
@@ -125,7 +126,7 @@ export function DepositPanel() {
                 15 to 30 Jan <span className="text-secondary">2027</span>
               </Row>
             </dl>
-            <a href="#" className="t-label-sm flex items-center gap-2 self-start text-primary underline underline-offset-4">
+            <a href="#" className="t-label-sm flex min-h-11 items-center gap-2 self-start text-primary underline underline-offset-4">
               View on explorer <ExternalIcon size={14} />
             </a>
             <Button variant="secondary" onClick={reset}>

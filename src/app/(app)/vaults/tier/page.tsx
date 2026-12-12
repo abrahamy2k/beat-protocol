@@ -4,11 +4,12 @@ import { Subnav } from "@/components/shell/Subnav";
 import { TopBar } from "@/components/shell/TopBar";
 import { ExternalIcon, InfoIcon } from "@/components/ui/icons";
 import { CheckerStrip, Section } from "@/components/ui/Section";
+import { DepositDock } from "@/components/vault/DepositDock";
 import { DepositPanel } from "@/components/vault/DepositPanel";
 import { Faq } from "@/components/vault/Faq";
 
 export const metadata: Metadata = {
-  title: "TIER Vault · Beat Protocol",
+  title: "TIER Vault",
 };
 
 const SECTIONS = [
@@ -113,28 +114,22 @@ export default function TierVaultPage() {
         <Subnav items={SECTIONS} />
 
         <div className="grid min-w-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_408px]">
-          <header className="flex flex-col gap-6 px-4 pt-8 md:px-8 lg:pt-12">
-            <div className="flex max-w-[718px] items-center gap-4 sm:gap-6">
-              <TierOrb />
-              <div className="flex flex-col gap-2">
-                <h1 className="t-display-lg text-primary">TIER Vault</h1>
-                <p className="t-body-md text-secondary">
-                  Deposit USDC, receive TIER shares. Est. APY 11.30%, variable. Matures in 45 to 60 days.
-                </p>
+          <main className="flex min-w-0 flex-col gap-8 px-4 pb-40 pt-4 md:gap-12 md:px-8 md:pt-8 lg:col-start-1 lg:row-start-1 lg:pb-24 lg:pt-12">
+            <div className="flex flex-col gap-6">
+              <div className="flex max-w-[718px] flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+                <TierOrb />
+                <div className="flex flex-col gap-2">
+                  <h1 className="t-display-lg text-primary">TIER Vault</h1>
+                  <p className="t-body-md text-secondary">
+                    Deposit USDC, receive TIER shares. Est. APY 11.30%, variable. Matures in 45 to 60 days.
+                  </p>
+                </div>
+              </div>
+              <div className="max-w-[718px]">
+                <CheckerStrip />
               </div>
             </div>
-            <div className="max-w-[718px]">
-              <CheckerStrip />
-            </div>
-          </header>
 
-          <aside className="border-line px-4 pt-8 md:px-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-l lg:px-6 lg:py-12">
-            <div className="lg:sticky lg:top-12">
-              <DepositPanel />
-            </div>
-          </aside>
-
-          <main className="flex min-w-0 flex-col gap-12 px-4 pb-24 pt-12 md:px-8 lg:col-start-1">
             <div className="flex max-w-[718px] flex-col gap-12">
               <section id="overview" aria-label="Overview" className="flex scroll-mt-24 flex-col gap-6">
                 <SharePriceChart />
@@ -225,7 +220,7 @@ export default function TierVaultPage() {
                 <Rows rows={FEES} />
                 <div className="t-label-sm flex flex-wrap gap-6 text-primary">
                   {["View contract", "Read audit report"].map((label) => (
-                    <a key={label} href="#" className="flex items-center gap-2 underline underline-offset-4">
+                    <a key={label} href="#fees" className="flex min-h-11 items-center gap-2 underline underline-offset-4">
                       {label} <ExternalIcon size={14} />
                     </a>
                   ))}
@@ -233,6 +228,13 @@ export default function TierVaultPage() {
               </Section>
             </div>
           </main>
+          <aside className="border-line lg:col-start-2 lg:row-start-1 lg:border-l lg:px-6 lg:py-12">
+            <div className="lg:sticky lg:top-12">
+              <DepositDock>
+                <DepositPanel />
+              </DepositDock>
+            </div>
+          </aside>
         </div>
       </div>
     </>
