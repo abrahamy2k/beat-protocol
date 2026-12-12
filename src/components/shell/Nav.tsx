@@ -12,7 +12,7 @@ const ITEMS: Item[] = [
   { label: "Dashboard", short: "Home", icon: DashboardIcon },
   { label: "Trade", short: "Trade", href: "/trade/swap", icon: TradeIcon },
   { label: "Liquidity Pools", short: "Pools", icon: PoolsIcon },
-  { label: "Vaults", short: "Vaults", icon: VaultsIcon },
+  { label: "Vaults", short: "Vaults", href: "/vaults/tier", icon: VaultsIcon },
   { label: "Staking", short: "Staking", icon: StakingIcon },
 ];
 
