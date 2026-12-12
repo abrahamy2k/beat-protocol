@@ -16,6 +16,7 @@
   --color-tertiary: var(--color-text-tertiary);
   --color-placeholder: var(--color-text-placeholder);
   --color-on-accent: var(--color-text-on-accent);
+  --color-on-accent-2: var(--color-text-on-accent-secondary);
   --color-accent: var(--color-accent-primary);
   --color-accent-hover: var(--color-accent-primary-hover);
   --color-accent-pressed: var(--color-accent-primary-pressed);
@@ -55,6 +56,21 @@ body {
 :focus-visible {
   outline: var(--border-width-strong) solid var(--color-accent-primary);
   outline-offset: 2px;
+}
+
+/* Keeps small controls visually small while giving them a 44px hit area. */
+.tap-target {
+  position: relative;
+}
+
+.tap-target::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
 }
 
 /* Landing motion. CSS only, so the page reads the same before the scripts load. */

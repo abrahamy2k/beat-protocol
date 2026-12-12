@@ -13,7 +13,7 @@
   --ink-600: #303156;
 
   /* Primitives: lavender */
-  --lavender-500: #6a6a9f;
+  --lavender-500: #7878b0;
   --lavender-400: #8585bd;
   --lavender-350: #9ca2c2;
   --lavender-300: #a9a9d6;
@@ -21,6 +21,7 @@
   /* Primitives: bone */
   --bone-100: #e8e8e8;
   --bone-50: #f9fafb;
+  --white: #ffffff;
 
   /* Primitives: lime */
   --lime-400: #d0f78a;
@@ -51,6 +52,7 @@
   --color-text-tertiary: var(--lavender-500);
   --color-text-placeholder: var(--lavender-350);
   --color-text-on-accent: var(--ink-950);
+  --color-text-on-accent-secondary: var(--white);
 
   /* Semantic: accent */
   --color-accent-primary: var(--lime-500);

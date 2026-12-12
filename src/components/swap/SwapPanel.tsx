@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-media-query";
 import { Button } from "@/components/ui/Button";
 import { CheckIcon, ExternalIcon, RefreshIcon, SettingsIcon, SwapVerticalIcon, WarningIcon } from "@/components/ui/icons";
 import { formatNumber, formatPercent, formatUsd } from "@/lib/format";
@@ -24,7 +25,7 @@ type Status = "idle" | "pending" | "success";
 type Receipt = { from: TokenSymbol; to: TokenSymbol; sold: number; bought: number };
 
 export function SwapPanel() {
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = useReducedMotion();
   const [from, setFrom] = useState<TokenSymbol>("BEAT");
   const [amount, setAmount] = useState("1000");
   const [balances, setBalances] = useState(INITIAL_BALANCES);
@@ -77,7 +78,7 @@ export function SwapPanel() {
     <section aria-label="Swap" className="overflow-hidden rounded-lg bg-surface">
       <header className="flex h-[52px] items-center justify-between border-b border-line px-4">
         <h2 className="t-label-display text-secondary">Swap</h2>
-        <button type="button" aria-label="Slippage settings" className="rounded-xs text-secondary transition-colors hover:text-primary">
+        <button type="button" aria-label="Slippage settings" className="tap-target rounded-xs text-secondary transition-colors hover:text-primary">
           <SettingsIcon />
         </button>
       </header>
@@ -111,7 +112,7 @@ export function SwapPanel() {
                 {formatNumber(balances[receipt.to])} <span className="text-secondary">{receipt.to}</span>
               </Row>
             </dl>
-            <a href="#" className="t-label-sm flex items-center gap-2 self-start text-primary underline underline-offset-4">
+            <a href="#" className="t-label-sm flex min-h-11 items-center gap-2 self-start text-primary underline underline-offset-4">
               View on explorer <ExternalIcon size={14} />
             </a>
             <Button variant="secondary" onClick={reset}>
@@ -140,7 +141,7 @@ export function SwapPanel() {
                   disabled={pending}
                   animate={{ rotate: flips * 180 }}
                   transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 22 }}
-                  className="flex size-8 items-center justify-center rounded-full bg-raised text-primary transition-colors hover:bg-field"
+                  className="tap-target flex size-8 items-center justify-center rounded-full bg-raised text-primary transition-colors hover:bg-field"
                 >
                   <SwapVerticalIcon />
                 </motion.button>

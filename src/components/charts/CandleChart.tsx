@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { scaleLinear } from "d3-scale";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-media-query";
 import { CANDLES, INTERVALS, formatCandleTick, getCandles, type Interval } from "@/lib/candles";
 import { formatNumber } from "@/lib/format";
 
@@ -16,7 +17,7 @@ const UP = "var(--color-chart-up)";
 const DOWN = "var(--color-chart-down)";
 
 export function CandleChart() {
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = useReducedMotion();
   const clipId = useId();
   const frameRef = useRef<HTMLDivElement>(null);
 
@@ -99,7 +100,7 @@ export function CandleChart() {
                   setHover(null);
                   setIntervalValue(option);
                 }}
-                className={`t-data-sm relative px-2 py-1 transition-colors ${selected ? "text-primary" : "text-secondary hover:text-primary"}`}
+                className={`tap-target t-data-sm px-2 py-1 transition-colors ${selected ? "text-primary" : "text-secondary hover:text-primary"}`}
               >
                 {option}
                 {selected && (
@@ -128,11 +129,14 @@ export function CandleChart() {
               <dd className="text-primary">{formatNumber(value, decimals)}</dd>
             </div>
           ))}
-          <dd className={change >= 0 ? "text-positive" : "text-negative"}>
-            {change >= 0 ? "+" : ""}
-            {formatNumber(change, decimals)} ({change >= 0 ? "+" : ""}
-            {formatNumber(changePct, 2)}%)
-          </dd>
+          <div className="flex gap-1.5">
+            <dt className="sr-only">Change</dt>
+            <dd className={change >= 0 ? "text-positive" : "text-negative"}>
+              {change >= 0 ? "+" : ""}
+              {formatNumber(change, decimals)} ({change >= 0 ? "+" : ""}
+              {formatNumber(changePct, 2)}%)
+            </dd>
+          </div>
         </dl>
       </div>
 

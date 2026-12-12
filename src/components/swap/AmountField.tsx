@@ -105,7 +105,7 @@ export function AmountField({ label, token, balance, balanceLabel = "Balance", u
                   type="button"
                   disabled={disabled}
                   onClick={() => onChange(sanitizeAmount(String(Math.floor(balance * (share as number) * 100) / 100)))}
-                  className="t-label-sm h-5 rounded-xs bg-chip px-2 text-primary transition-colors hover:bg-accent hover:text-on-accent disabled:pointer-events-none"
+                  className="tap-target t-label-sm h-5 rounded-xs bg-chip px-2 text-primary transition-colors hover:bg-accent hover:text-on-accent disabled:pointer-events-none"
                 >
                   {text}
                 </button>

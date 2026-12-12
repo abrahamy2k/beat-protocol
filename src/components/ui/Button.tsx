@@ -1,9 +1,9 @@
-import type { ButtonHTMLAttributes, ComponentProps } from "react";
+import type { ButtonHTMLAttributes, ComponentProps, Ref } from "react";
 import Link from "next/link";
 
 type Variant = "primary" | "secondary" | "danger" | "ghost" | "ink";
 
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant };
+type Props = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; ref?: Ref<HTMLButtonElement> };
 
 const styles: Record<Variant, string> = {
   primary: "bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-pressed",

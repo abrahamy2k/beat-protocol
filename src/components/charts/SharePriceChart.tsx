@@ -4,14 +4,8 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { extent } from "d3-array";
 import { scaleLinear } from "d3-scale";
 import { area, line } from "d3-shape";
-import {
-  AnimatePresence,
-  animate,
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent } from "motion/react";
+import { useReducedMotion } from "@/lib/use-media-query";
 import {
   POINTS,
   TIMEFRAMES,
@@ -38,7 +32,7 @@ type Props = {
 };
 
 export function SharePriceChart({ title = "TIER share price", initialTimeframe = "1M" }: Props) {
-  const reduceMotion = useReducedMotion() ?? false;
+  const reduceMotion = useReducedMotion();
   const clipId = useId();
   const fillId = useId();
 
@@ -184,7 +178,7 @@ export function SharePriceChart({ title = "TIER share price", initialTimeframe =
                   setHover(null);
                   setTf(option);
                 }}
-                className={`t-label-sm relative px-2 pb-2 pt-1 transition-colors ${
+                className={`tap-target t-label-sm px-2 pb-2 pt-1 transition-colors ${
                   selected ? "text-primary" : "text-secondary hover:text-primary"
                 }`}
               >
