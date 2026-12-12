@@ -22,6 +22,12 @@ type Props = {
   disabled?: boolean;
 };
 
+/** Long amounts step down in size so they are never cut off. Eight characters fit at full size. */
+function amountSize(chars: number) {
+  if (chars <= 8) return undefined;
+  return Math.max(16, Math.floor(165 / (0.6 * chars)));
+}
+
 export function AmountField({ label, token, balance, balanceLabel = "Balance", usdValue, value, onChange, output, error, disabled }: Props) {
   const id = useId();
   const [focused, setFocused] = useState(false);
@@ -29,6 +35,8 @@ export function AmountField({ label, token, balance, balanceLabel = "Balance", u
   const numeric = Number(value) || 0;
   const [int, dec] = splitDecimals(numeric);
   const showMirror = editable && !focused && numeric > 0;
+  const shown = editable ? (focused ? (value ?? "") : formatNumber(numeric)) : formatNumber(output ?? 0);
+  const fontSize = amountSize(shown.length);
 
   return (
     <div className="flex flex-col gap-3">
@@ -56,20 +64,20 @@ export function AmountField({ label, token, balance, balanceLabel = "Balance", u
                 onChange={(event) => onChange(sanitizeAmount(event.target.value))}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
-                style={{ outline: "none" }}
+                style={{ outline: "none", fontSize }}
                 className={`t-input-amount w-full bg-transparent outline-none placeholder:text-placeholder disabled:cursor-not-allowed ${
                   showMirror ? "text-transparent caret-primary" : "text-primary"
                 }`}
               />
               {showMirror && (
-                <span aria-hidden="true" className="t-input-amount pointer-events-none absolute inset-0 truncate text-primary">
+                <span aria-hidden="true" style={{ fontSize }} className="t-input-amount pointer-events-none absolute inset-0 truncate text-primary">
                   {int}
                   <span className="text-secondary">{dec}</span>
                 </span>
               )}
             </>
           ) : (
-            <output id={id} className="t-input-amount block truncate text-primary" aria-live="polite">
+            <output id={id} style={{ fontSize }} className="t-input-amount block truncate text-primary" aria-live="polite">
               {output && output > 0 ? <RollingNumber value={output} /> : <span className="text-placeholder">0</span>}
             </output>
           )}
