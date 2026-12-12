@@ -1,6 +1,6 @@
 # Beat Protocol
 
-A DeFi app concept I designed and am now building for real. The idea behind it is simple: you should see the rate, the term and the risk before you sign anything.
+A DeFi app concept I designed and am now turning into a real front end. The idea behind it is simple: you should see the rate, the term and the risk before you sign anything.
 
 It covers staking, a structured USDC vault, liquidity pools and a BEAT/USDC swap. This is a concept project. The token, the numbers and the wallet are all made up.
 
@@ -36,7 +36,7 @@ A few rules I keep across the whole UI:
 
 ## Fonts
 
-The display typeface in the design is PP Monument Extended. I can't ship those files in this repo, so the app falls back to Unbounded. If you have a license, drop the files in `public/fonts`, add the `@font-face` rules and point `--font-display` to it in `src/styles/tokens.css`.
+Titles are set in PP Monument Extended by Pangram Pangram, used here under their free licence for personal projects. Body text is Inter and numbers are JetBrains Mono.
 
 ## Status
 
@@ -44,4 +44,4 @@ Work in progress. Tokens and the base layout are in, and the first animated char
 
 ## Author
 
-Designed and built by Abraham Gómez. More of my work at [abrahamux.com](https://abrahamux.com).
+Design and direction by Abraham Gómez. Built with AI agents working from my spec and my reviews. More of my work at [abrahamux.com](https://abrahamux.com).
