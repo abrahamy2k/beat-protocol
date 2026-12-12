@@ -10,7 +10,7 @@ import { Logo } from "@/components/ui/Logo";
 import { CheckerStrip } from "@/components/ui/Section";
 
 export const metadata: Metadata = {
-  title: "Beat Protocol · Put your assets to work",
+  title: { absolute: "Beat Protocol · Put your assets to work" },
 };
 
 const APP = "/trade/swap";
@@ -74,7 +74,7 @@ export default function Home() {
         />
 
         <nav aria-label="Main" className="relative flex h-[76px] items-center justify-between px-4 md:h-[104px] md:px-20">
-          <Link href="/" aria-label="Beat Protocol home">
+          <Link href="/" aria-label="Beat Protocol home" className="flex h-11 items-center">
             <Logo />
           </Link>
           <ul className="t-body-sm absolute left-1/2 hidden -translate-x-1/2 gap-8 text-secondary xl:flex">
@@ -174,7 +174,7 @@ export default function Home() {
           </ol>
         </section>
 
-        <section id="security" aria-labelledby="security-title" className="scroll-mt-0 bg-accent-2 px-4 py-16 text-primary md:px-20 md:py-24">
+        <section id="security" aria-labelledby="security-title" className="bg-accent-2 px-4 py-16 text-on-accent-2 md:px-20 md:py-24">
           <p className="t-label-sm">/ Security and risk</p>
           <h2 id="security-title" className="mt-6 font-display text-[clamp(30px,8.6vw,64px)] font-black uppercase leading-none tracking-[-0.01em]">
             Non-custodial by design.
@@ -183,9 +183,9 @@ export default function Home() {
             Beat Protocol is non-custodial. Contracts hold positions, your wallet holds the keys. Contract addresses and audit reports are
             linked below. Audits lower risk, they do not remove it. Rates are variable and you can lose funds.
           </p>
-          <div className="t-label-sm mt-6 flex flex-wrap gap-6">
+          <div className="t-label-sm mt-3 flex flex-wrap gap-x-6">
             {["Audit report", "Contract addresses"].map((label) => (
-              <Link key={label} href="/vaults/tier#fees" className="flex items-center gap-2 underline underline-offset-4" style={{ outlineColor: "var(--color-text-primary)" }}>
+              <Link key={label} href="/vaults/tier#fees" className="flex min-h-11 items-center gap-2 underline underline-offset-4" style={{ outlineColor: "var(--color-text-on-accent-secondary)" }}>
                 {label} <ExternalIcon size={14} />
               </Link>
             ))}
@@ -213,9 +213,12 @@ export default function Home() {
         </div>
         <p className="t-body-sm max-w-[900px] text-secondary">
           Not financial advice. Digital assets are volatile and you can lose funds. Not available in restricted jurisdictions.
+          <br />
+          Concept project by Abraham Gómez. No real funds, all figures are simulated.
         </p>
         <div aria-hidden="true" className="h-[15vw] max-h-[115px] overflow-hidden">
-          <span className="block font-display text-[clamp(96px,29vw,220px)] font-black leading-[0.76] tracking-[-0.02em] text-surface">BEAT</span>
+          {/* Decorative wordmark, drawn as generated content so it is not read or audited as text. */}
+          <span className="block font-display text-[clamp(96px,29vw,220px)] font-black leading-[0.76] tracking-[-0.02em] text-surface before:content-['BEAT']" />
         </div>
       </footer>
     </div>

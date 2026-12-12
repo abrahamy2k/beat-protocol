@@ -5,7 +5,7 @@ import { PairHeader } from "@/components/trade/PairHeader";
 import { RecentSwaps } from "@/components/trade/RecentSwaps";
 
 export const metadata: Metadata = {
-  title: "Swap BEAT/USDC · Beat Protocol",
+  title: "Swap BEAT/USDC",
 };
 
 export default function SwapPage() {
