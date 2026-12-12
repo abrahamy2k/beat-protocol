@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { SharePriceChart } from "@/components/charts/SharePriceChart";
+import { ActionDock } from "@/components/shell/ActionDock";
 import { Subnav } from "@/components/shell/Subnav";
 import { TopBar } from "@/components/shell/TopBar";
 import { ExternalIcon, InfoIcon } from "@/components/ui/icons";
-import { CheckerStrip, Section } from "@/components/ui/Section";
-import { DepositDock } from "@/components/vault/DepositDock";
+import { CheckerStrip, DefinitionRows, Section } from "@/components/ui/Section";
 import { DepositPanel } from "@/components/vault/DepositPanel";
-import { Faq } from "@/components/vault/Faq";
+import { Faq } from "@/components/ui/Faq";
 
 export const metadata: Metadata = {
   title: "TIER Vault",
@@ -90,19 +90,6 @@ function TierOrb() {
       </g>
       <circle cx="32" cy="32" r="30" fill="none" stroke="var(--color-text-primary)" strokeWidth="2" />
     </svg>
-  );
-}
-
-function Rows({ rows }: { rows: string[][] }) {
-  return (
-    <dl className="flex flex-col">
-      {rows.map(([term, detail]) => (
-        <div key={term} className="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:gap-6">
-          <dt className="t-label-md w-[200px] shrink-0 text-primary">{term}</dt>
-          <dd className="t-body-md text-secondary">{detail}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
@@ -213,11 +200,11 @@ export default function TierVaultPage() {
               </Section>
 
               <Section id="risks" index="06" title="Risks">
-                <Rows rows={RISKS} />
+                <DefinitionRows rows={RISKS} />
               </Section>
 
               <Section id="fees" index="07" title="Fees and contracts">
-                <Rows rows={FEES} />
+                <DefinitionRows rows={FEES} />
                 <div className="t-label-sm flex flex-wrap gap-6 text-primary">
                   {["View contract", "Read audit report"].map((label) => (
                     <a key={label} href="#fees" className="flex min-h-11 items-center gap-2 underline underline-offset-4">
@@ -230,9 +217,9 @@ export default function TierVaultPage() {
           </main>
           <aside className="border-line lg:col-start-2 lg:row-start-1 lg:border-l lg:px-6 lg:py-12">
             <div className="lg:sticky lg:top-12">
-              <DepositDock>
+              <ActionDock action="Deposit USDC" note="Locked until maturity, 45 to 60 days after you deposit." label="Deposit into the TIER Vault">
                 <DepositPanel />
-              </DepositDock>
+              </ActionDock>
             </div>
           </aside>
         </div>

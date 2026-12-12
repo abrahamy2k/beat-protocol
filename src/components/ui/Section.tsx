@@ -28,3 +28,17 @@ export function Section({ id, index, title, children }: Props) {
     </section>
   );
 }
+
+/** Term and detail pairs, one per line. Used for risks, fees and similar lists. */
+export function DefinitionRows({ rows }: { rows: string[][] }) {
+  return (
+    <dl className="flex flex-col">
+      {rows.map(([term, detail]) => (
+        <div key={term} className="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:gap-6">
+          <dt className="t-label-md w-[200px] shrink-0 text-primary">{term}</dt>
+          <dd className="t-body-md text-secondary">{detail}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

@@ -4,12 +4,22 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { useMediaQuery } from "@/lib/use-media-query";
 
+type Props = {
+  /** Button label on phones, for example "Deposit USDC". */
+  action: string;
+  /** One line above the button: the thing to know before acting. */
+  note: string;
+  /** Accessible name of the sheet. */
+  label: string;
+  children: ReactNode;
+};
+
 /**
- * Holds the deposit panel. A sticky column on desktop. On phones the panel
+ * Holds an action panel. A sticky column on desktop. On phones the panel
  * waits in a bottom sheet behind a fixed call to action, so the rate and the
  * chart are read first.
  */
-export function DepositDock({ children }: { children: ReactNode }) {
+export function ActionDock({ action, note, label, children }: Props) {
   const desktop = useMediaQuery("(min-width: 1024px)", true);
   const [open, setOpen] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -37,9 +47,9 @@ export function DepositDock({ children }: { children: ReactNode }) {
     <>
       {/* Fixed call to action, phones and tablets only. */}
       <div className="fixed inset-x-0 bottom-[76px] z-30 flex flex-col gap-3 border-t border-line bg-canvas px-4 pb-3 pt-3 md:bottom-0 md:left-[100px] lg:hidden">
-        <p className="t-body-sm text-secondary">Locked until maturity, 45 to 60 days after you deposit.</p>
+        <p className="t-body-sm text-secondary">{note}</p>
         <Button ref={triggerRef} onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={shown}>
-          Deposit USDC
+          {action}
         </Button>
       </div>
 
@@ -56,7 +66,7 @@ export function DepositDock({ children }: { children: ReactNode }) {
         tabIndex={-1}
         role={sheet ? "dialog" : undefined}
         aria-modal={sheet ? true : undefined}
-        aria-label={sheet ? "Deposit into the TIER Vault" : undefined}
+        aria-label={sheet ? label : undefined}
         inert={sheet && !open}
         style={{ outline: "none" }}
         className={`fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto rounded-t-lg bg-surface transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none lg:static lg:z-auto lg:max-h-none lg:translate-y-0 lg:overflow-visible lg:rounded-none lg:bg-transparent ${

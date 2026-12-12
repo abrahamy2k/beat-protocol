@@ -7,6 +7,7 @@ import { AmountField } from "@/components/swap/AmountField";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { CheckIcon, ChevronDownIcon, ExternalIcon } from "@/components/ui/icons";
+import { NetworkBadge } from "@/components/ui/NetworkBadge";
 import { Segmented } from "@/components/ui/Segmented";
 import { SummaryRow as Row } from "@/components/ui/SummaryRow";
 import { formatNumber, formatUsd } from "@/lib/format";
@@ -18,15 +19,6 @@ const TABS = ["Deposit", "Withdraw"] as const;
 
 type Tab = (typeof TABS)[number];
 type Step = "idle" | "approving" | "approved" | "depositing" | "success";
-
-function EthIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="12" fill="var(--color-text-primary)" />
-      <path d="m12 4.8-4.4 7.2 4.4 2.6 4.4-2.6L12 4.800Zm-4.4 8.100 4.4 6.1 4.4-6.1-4.4 2.600-4.400-2.600Z" fill="var(--color-text-on-accent)" />
-    </svg>
-  );
-}
 
 export function DepositPanel() {
   const reduceMotion = useReducedMotion();
@@ -90,7 +82,7 @@ export function DepositPanel() {
       <header className="flex h-[52px] items-center justify-between border-b border-line px-4">
         <h2 className="t-label-display whitespace-nowrap text-secondary">{tab === "Deposit" ? "Deposit USDC" : "Withdraw"}</h2>
         <span className="t-label-sm flex items-center gap-2 whitespace-nowrap text-primary">
-          <EthIcon />
+          <NetworkBadge id="eth" size={16} />
           ETH Mainnet
           <ChevronDownIcon size={16} />
         </span>
