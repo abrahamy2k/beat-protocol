@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { WalletIcon } from "@/components/ui/icons";
 import { LogoMark } from "@/components/ui/Logo";
+import { WalletAvatar } from "@/components/ui/WalletAvatar";
+import { shortAddress, WALLET_ADDRESS } from "@/lib/wallet";
 
 /** Phone header: mark on the left, connected wallet on the right. The rail covers this on desktop. */
 export function MobileTopBar() {
@@ -10,8 +11,8 @@ export function MobileTopBar() {
         <LogoMark size={28} />
       </Link>
       <button type="button" className="tap-target flex h-10 items-center gap-2 rounded-sm bg-raised px-3 text-primary" aria-label="Wallet 0x009e…f22d">
-        <WalletIcon />
-        <span className="t-data-md">0x009e…f22d</span>
+        <WalletAvatar address={WALLET_ADDRESS} size={20} />
+        <span className="t-data-md">{shortAddress(WALLET_ADDRESS)}</span>
       </button>
     </div>
   );

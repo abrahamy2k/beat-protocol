@@ -1,7 +1,9 @@
 import { Fragment } from "react";
 import { MobileTopBar } from "@/components/shell/MobileTopBar";
-import { ChevronDownIcon, CopyIcon, WalletIcon } from "@/components/ui/icons";
+import { ChevronDownIcon, CopyIcon } from "@/components/ui/icons";
 import { TokenIcon } from "@/components/ui/TokenIcon";
+import { WalletAvatar } from "@/components/ui/WalletAvatar";
+import { shortAddress, WALLET_ADDRESS } from "@/lib/wallet";
 
 const STATS = [
   { label: "Last", value: "1.4700" },
@@ -71,8 +73,8 @@ export function PairHeader() {
       </div>
 
       <button type="button" className="hidden h-10 shrink-0 items-center gap-2 rounded-sm bg-raised px-3 text-primary md:flex" aria-label="Wallet 0x009e…f22d, copy address">
-        <WalletIcon />
-        <span className="t-data-md">0x009e…f22d</span>
+        <WalletAvatar address={WALLET_ADDRESS} size={20} />
+        <span className="t-data-md">{shortAddress(WALLET_ADDRESS)}</span>
         <CopyIcon size={16} />
       </button>
       </div>
