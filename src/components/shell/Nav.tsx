@@ -13,7 +13,7 @@ const ITEMS: Item[] = [
   { label: "Trade", short: "Trade", href: "/trade/swap", icon: TradeIcon },
   { label: "Liquidity Pools", short: "Pools", icon: PoolsIcon },
   { label: "Vaults", short: "Vaults", href: "/vaults/tier", icon: VaultsIcon },
-  { label: "Staking", short: "Staking", icon: StakingIcon },
+  { label: "Staking", short: "Staking", href: "/staking/beat", icon: StakingIcon },
 ];
 
 function NavLink({ item, compact }: { item: Item; compact?: boolean }) {

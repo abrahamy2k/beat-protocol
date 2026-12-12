@@ -9,7 +9,7 @@ type Product = {
 };
 
 const PRODUCTS: Product[] = [
-  { name: "Stake", body: "Lock BEAT. Est. APY 12.50% to 13.50%. 14 day cooldown to exit.", figure: "13.50%" },
+  { name: "Stake", body: "Lock BEAT. Est. APY 12.50% to 13.50%. 14 day cooldown to exit.", figure: "13.50%", href: "/staking/beat" },
   { name: "Vaults", body: "USDC in, TIER out. Est. APY 11.30%. Matures in 45 to 60 days.", figure: "11.30%", href: "/vaults/tier" },
   {
     name: "Trade",
