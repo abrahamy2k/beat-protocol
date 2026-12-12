@@ -28,7 +28,7 @@ export default function AvatarsLab() {
         <p className="t-label-sm text-secondary">Lab / Wallet avatars</p>
         <h1 className="t-display-lg text-primary">One address, one face</h1>
         <p className="t-body-md max-w-xl text-secondary">
-          Drawn from the address, so the same wallet looks the same everywhere. Ink, lavender and bone only: lime stays with the primary action.
+          Drawn from the address, so the same wallet looks the same everywhere. Brand colours only: lime, blue, lavender, bone and ink.
         </p>
       </header>
 

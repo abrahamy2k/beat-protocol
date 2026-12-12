@@ -1,22 +1,22 @@
 /*
   Wallet avatars, drawn from the address. Same address, same avatar, on every screen.
 
-  Three families share one palette. The palette stays inside ink, lavender and bone on purpose:
-  lime is reserved for the primary action, so an avatar never competes with the button.
+  Three families share one palette, taken from the brand: lime, blue, lavender, bone and ink.
 */
 
 export type AvatarVariant = "pixel" | "pulse" | "checker";
 
 type Props = { address: string; size?: number; variant?: AvatarVariant; className?: string };
 
-// Every background stays lighter than the wallet chip it sits in, so the disc never disappears.
+// Brand colours only. Every background stays lighter than the wallet chip it sits in,
+// so the disc never disappears.
 const PALETTES = [
+  { bg: "var(--lime-500)", fg: "var(--ink-950)" },
   { bg: "var(--lavender-300)", fg: "var(--ink-950)" },
+  { bg: "var(--blue-500)", fg: "var(--white)" },
   { bg: "var(--bone-100)", fg: "var(--ink-950)" },
+  { bg: "var(--ink-600)", fg: "var(--lime-500)" },
   { bg: "var(--lavender-500)", fg: "var(--ink-950)" },
-  { bg: "var(--ink-600)", fg: "var(--bone-100)" },
-  { bg: "var(--lavender-400)", fg: "var(--ink-900)" },
-  { bg: "var(--bone-50)", fg: "var(--ink-800)" },
 ];
 
 /** FNV-1a. Small, stable and good enough to spread addresses. */
