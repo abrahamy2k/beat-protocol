@@ -214,7 +214,7 @@ export default function Home() {
         <p className="t-body-sm max-w-[900px] text-secondary">
           Not financial advice. Digital assets are volatile and you can lose funds. Not available in restricted jurisdictions.
           <br />
-          Concept project by Abraham Gómez. No real funds, all figures are simulated.
+          Demo by Abraham Gómez. No real funds, all figures are simulated.
         </p>
         <div aria-hidden="true" className="h-[15vw] max-h-[115px] overflow-hidden">
           {/* Decorative wordmark, drawn as generated content so it is not read or audited as text. */}

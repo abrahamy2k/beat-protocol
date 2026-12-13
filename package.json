@@ -1,7 +1,7 @@
 {
   "name": "beat-protocol",
   "version": "0.1.0",
-  "description": "Beat Protocol. DeFi app concept: staking, vaults, pools and swap.",
+  "description": "Beat Protocol. DeFi app: staking, vaults, pools and swap.",
   "author": "Abraham Gómez",
   "private": true,
   "scripts": {

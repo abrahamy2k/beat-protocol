@@ -4,7 +4,7 @@ export function Footer() {
       <span>Docs</span>
       <span>Status</span>
       <span>Legal and privacy</span>
-      <span className="min-w-0 flex-1 truncate">Concept project. No real funds, all figures are simulated.</span>
+      <span className="min-w-0 flex-1 truncate">Demo. No real funds, all figures are simulated.</span>
       <span className="flex items-center gap-2">
         <span className="size-2 rounded-full bg-accent" />
         Live

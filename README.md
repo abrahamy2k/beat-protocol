@@ -1,8 +1,8 @@
 # Beat Protocol
 
-A DeFi app concept I designed and am now turning into a real front end. The idea behind it is simple: you should see the rate, the term and the risk before you sign anything.
+A DeFi app based on a product I designed. The original is under NDA, so the name, brand and figures are new, and the design goes further than the shipped version. The idea behind it is simple: you should see the rate, the term and the risk before you sign anything.
 
-It covers staking, a structured USDC vault, liquidity pools and a BEAT/USDC swap. This is a concept project. The token, the numbers and the wallet are all made up.
+It covers staking, a structured USDC vault, liquidity pools and a BEAT/USDC swap. All figures are simulated and no real funds move.
 
 ## Running it
 
