@@ -503,14 +503,6 @@
             i.checked = +i.value === radius;
           });
         }
-        if (typeof anyWrap !== "undefined" && t < 5) {
-          var custom = map[t].charAt(0) === "#";
-          anyWrap.classList.toggle("is-on", custom);
-          if (custom) {
-            anyIn.value = map[t];
-            anyWrap.style.setProperty("--any", map[t]);
-          }
-        }
         popFoot();
         pop.hidden = false;
         Object.keys(pins).forEach(function(k) {
@@ -652,28 +644,6 @@
         var t = partAt(e);
         pinnedT = t;
         openPop(t, pins[t]);
-      });
-      var anyWrap = document.createElement("label");
-      anyWrap.className = "sys2__opt sys2__opt--any";
-      anyWrap.innerHTML = '<input class="sys2__in sys2__any" type="color" value="#b5ea5b" aria-label="Any colour"><i></i>';
-      one("[data-pop-colors]", pop).appendChild(anyWrap);
-      var anyIn = one("input", anyWrap);
-      anyIn.addEventListener("input", function() {
-        if (!popT || popT > 4) return;
-        var hex = anyIn.value.toLowerCase();
-        point(popT, hex);
-        popColors.forEach(function(i) {
-          i.checked = false;
-        });
-        anyWrap.classList.add("is-on");
-        anyWrap.style.setProperty("--any", hex);
-        refresh();
-        say(PROP[popT] + " is " + hex);
-      });
-      popColors.forEach(function(i) {
-        i.addEventListener("change", function() {
-          anyWrap.classList.remove("is-on");
-        });
       });
       root.addEventListener("keydown", function(e) {
         if (e.key === "Escape" && popT) {
