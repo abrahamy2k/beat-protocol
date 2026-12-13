@@ -36,7 +36,7 @@ A few rules I keep across the whole UI:
 
 ## Fonts
 
-Titles are set in PP Monument Extended by Pangram Pangram, used here under their free licence for personal projects. Body text is Inter and numbers are JetBrains Mono.
+Titles are set in Unbounded, body text in Inter and numbers in JetBrains Mono. All three are open source (SIL Open Font License) and load from npm.
 
 ## Status
 

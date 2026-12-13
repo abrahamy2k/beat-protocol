@@ -95,7 +95,7 @@
   --border-width-strong: 2px;
 
   /* Typography: families. The display face is loaded in app/layout.tsx. */
-  --font-display: var(--font-monument), system-ui, sans-serif;
+  --font-display: "Unbounded Variable", system-ui, sans-serif;
   --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-data: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
