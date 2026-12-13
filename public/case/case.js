@@ -1048,14 +1048,48 @@
       var frame = root.querySelector(".lpc__frame"), plot = root.querySelector(".lpc__plot"), tip = root.querySelector(".lpc__tip");
       var pi = root.querySelector("[data-pi]"), pd = root.querySelector("[data-pd]"), chg = root.querySelector("[data-chg]"), when = root.querySelector("[data-when]");
       var tv = root.querySelector("[data-tv]"), td = root.querySelector("[data-td]");
-      var day = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "UTC",
-        day: "numeric",
-        month: "short"
-      });
+      function fmt(o) {
+        return new Intl.DateTimeFormat("en-GB", Object.assign({
+          timeZone: "UTC"
+        }, o));
+      }
+      var F = {
+        hour: fmt({
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }),
+        day: fmt({
+          day: "numeric",
+          month: "short"
+        }),
+        dayHour: fmt({
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }),
+        month: fmt({
+          month: "short",
+          year: "2-digit"
+        }),
+        full: fmt({
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        })
+      };
+      var TF = "1M";
+      function moment(t) {
+        return TF === "1D" ? F.hour.format(t) : TF === "1W" ? F.dayHour.format(t) : TF === "1M" ? F.day.format(t) : F.full.format(t);
+      }
+      function tick(t) {
+        return TF === "1D" ? F.hour.format(t) : TF === "1W" || TF === "1M" ? F.day.format(t) : F.month.format(t);
+      }
       var restLabel = when.textContent;
       function dateAt(i) {
-        return day.format(T0 + (T1 - T0) * i / LAST);
+        return moment(T0 + (T1 - T0) * i / LAST);
       }
       function header(i, scrub) {
         var v = V[i], parts = v.toFixed(2).split("."), change = (v - V[0]) / V[0] * 100;
@@ -1093,6 +1127,133 @@
         return Math.round((x - r.left) / r.width * LAST);
       }
       var raf = null, demoTimer = null, drawTimer = null, dotTimer = null;
+      var SERIES = {
+        "1D": {
+          v: [ 2.4612, 2.4614, 2.4616, 2.4621, 2.4625, 2.4637, 2.464, 2.4628, 2.463, 2.4635, 2.4635, 2.4635, 2.4648, 2.4646, 2.4653, 2.466, 2.4651, 2.4642, 2.4636, 2.4634, 2.4631, 2.4635, 2.4625, 2.4629, 2.4633, 2.4631, 2.4644, 2.4655, 2.4665, 2.466, 2.4666, 2.4659, 2.4646, 2.4655, 2.4672, 2.4666, 2.4656, 2.4666, 2.4662, 2.4665, 2.4669, 2.4681, 2.4671, 2.4684, 2.4695, 2.4693, 2.4679, 2.4667, 2.4679, 2.468, 2.4682, 2.4676, 2.4678, 2.4686, 2.4675, 2.4681, 2.4667, 2.4667, 2.4672, 2.4689, 2.4688, 2.4688, 2.4685, 2.4672, 2.4681, 2.4679, 2.4689, 2.4684, 2.4687, 2.4684, 2.4696, 2.4686, 2.4675, 2.4681, 2.4686, 2.4675, 2.4673, 2.467, 2.4685, 2.4698, 2.4703, 2.4702, 2.4717, 2.4721, 2.472, 2.4715, 2.4717, 2.4702, 2.4716, 2.4711, 2.4709, 2.4698, 2.4686, 2.4695, 2.4698, 2.47 ],
+          t0: 179604e7,
+          t1: 17961264e5,
+          l: "Past day"
+        },
+        "1W": {
+          v: [ 2.432, 2.429, 2.4259, 2.4272, 2.4259, 2.4248, 2.4228, 2.4232, 2.4271, 2.43, 2.4264, 2.4283, 2.4263, 2.4233, 2.4274, 2.4304, 2.4305, 2.4327, 2.4294, 2.4293, 2.4309, 2.435, 2.433, 2.4361, 2.4342, 2.432, 2.4346, 2.4321, 2.4341, 2.4334, 2.4337, 2.4376, 2.44, 2.4435, 2.447, 2.4485, 2.4513, 2.4532, 2.4513, 2.45, 2.4505, 2.4539, 2.4578, 2.4606, 2.462, 2.4609, 2.4644, 2.4623, 2.4618, 2.4645, 2.462, 2.4638, 2.4672, 2.4697, 2.466, 2.467, 2.4675, 2.4698, 2.469, 2.4676, 2.4643, 2.4607, 2.4586, 2.4601, 2.457, 2.4579, 2.4617, 2.4636, 2.4613, 2.459, 2.4611, 2.4618, 2.4606, 2.4574, 2.4603, 2.4625, 2.4655, 2.4674, 2.4639, 2.4615, 2.4631, 2.4644, 2.4625, 2.4621, 2.4603, 2.4585, 2.4592, 2.4634, 2.4599, 2.4618, 2.4621, 2.4592, 2.4632, 2.4642, 2.4659, 2.47 ],
+          t0: 17955216e5,
+          t1: 17961264e5,
+          l: "Past week"
+        },
+        "1M": {
+          v: [ 2.3732, 2.3693, 2.3658, 2.3705, 2.3728, 2.3734, 2.373, 2.3732, 2.3713, 2.3722, 2.3748, 2.3731, 2.3704, 2.3732, 2.3739, 2.3716, 2.3709, 2.3695, 2.3702, 2.3689, 2.3736, 2.3718, 2.3757, 2.3733, 2.3706, 2.3679, 2.3665, 2.3674, 2.3702, 2.3669, 2.371, 2.372, 2.3735, 2.3756, 2.3803, 2.3818, 2.3861, 2.3895, 2.3858, 2.3833, 2.3825, 2.3823, 2.3784, 2.3752, 2.3781, 2.3773, 2.3771, 2.3773, 2.3818, 2.3841, 2.3862, 2.3852, 2.3843, 2.3815, 2.3787, 2.3829, 2.3817, 2.3794, 2.381, 2.38, 2.3764, 2.3785, 2.3827, 2.4243, 2.4277, 2.4296, 2.4338, 2.4308, 2.4316, 2.4334, 2.4374, 2.442, 2.4455, 2.4468, 2.4515, 2.4562, 2.4571, 2.4604, 2.4564, 2.457, 2.456, 2.4585, 2.4594, 2.4621, 2.4669, 2.4679, 2.4713, 2.4711, 2.4729, 2.4755, 2.4764, 2.4752, 2.4733, 2.4694, 2.4655, 2.47 ],
+          t0: 17935344e5,
+          t1: 17961264e5,
+          l: "Past month"
+        },
+        "6M": {
+          v: [ 2.214, 2.2254, 2.2286, 2.2349, 2.2389, 2.2503, 2.2531, 2.2661, 2.2677, 2.2601, 2.2681, 2.2791, 2.278, 2.2772, 2.2912, 2.292, 2.2881, 2.2854, 2.2935, 2.3039, 2.3024, 2.2998, 2.3037, 2.2999, 2.3001, 2.2947, 2.2972, 2.2955, 2.2874, 2.2988, 2.2941, 2.2858, 2.2928, 2.2953, 2.2982, 2.3074, 2.3036, 2.3119, 2.3139, 2.3182, 2.3135, 2.3091, 2.3173, 2.3213, 2.3187, 2.3307, 2.3388, 2.3354, 2.3273, 2.3239, 2.315, 2.3175, 2.3129, 2.3174, 2.3115, 2.3119, 2.324, 2.3335, 2.3339, 2.3448, 2.3381, 2.3339, 2.3384, 2.3512, 2.3641, 2.3695, 2.3836, 2.3814, 2.3869, 2.3849, 2.3905, 2.3883, 2.3856, 2.3987, 2.4048, 2.4024, 2.3984, 2.4125, 2.4121, 2.4205, 2.415, 2.4153, 2.421, 2.4189, 2.4297, 2.4374, 2.443, 2.4552, 2.4473, 2.4607, 2.4582, 2.4616, 2.4541, 2.4672, 2.4729, 2.47 ],
+          t0: 17804016e5,
+          t1: 17961264e5,
+          l: "Past 6 months"
+        },
+        "1Y": {
+          v: [ 1.98, 1.9777, 1.9854, 1.9781, 1.9663, 1.9539, 1.9638, 1.9578, 1.9546, 1.9798, 1.9639, 1.9555, 1.9709, 1.9681, 1.9777, 1.9848, 1.9769, 1.9834, 1.9933, 2.0087, 2.013, 2.0221, 2.0221, 2.0106, 2.0096, 2.0145, 2.0315, 2.0382, 2.0469, 2.0745, 2.0849, 2.1062, 2.1224, 2.1428, 2.1516, 2.1464, 2.1375, 2.1395, 2.1327, 2.1623, 2.1804, 2.1916, 2.1905, 2.1944, 2.2206, 2.2419, 2.2659, 2.2543, 2.2677, 2.2658, 2.2855, 2.2813, 2.289, 2.3015, 2.3225, 2.3471, 2.339, 2.3319, 2.3462, 2.3483, 2.3674, 2.3898, 2.3923, 2.4183, 2.4317, 2.4259, 2.4264, 2.414, 2.4175, 2.4128, 2.4131, 2.4247, 2.4378, 2.4389, 2.4588, 2.4749, 2.4694, 2.4602, 2.4879, 2.4893, 2.4865, 2.482, 2.4877, 2.4751, 2.4678, 2.472, 2.4821, 2.4821, 2.4864, 2.4769, 2.4623, 2.444, 2.4361, 2.4463, 2.4613, 2.47 ],
+          t0: 17645904e5,
+          t1: 17961264e5,
+          l: "Past year"
+        },
+        ALL: {
+          v: [ 1.1, 1.1397, 1.1525, 1.1842, 1.2167, 1.2544, 1.274, 1.2838, 1.3024, 1.3078, 1.3597, 1.3874, 1.4351, 1.4641, 1.4894, 1.4912, 1.5359, 1.5754, 1.6076, 1.6317, 1.6557, 1.665, 1.692, 1.7392, 1.7416, 1.751, 1.7831, 1.7903, 1.8333, 1.8812, 1.9215, 1.9759, 1.9797, 2.0358, 2.0467, 2.0485, 2.1058, 2.1069, 2.1297, 2.1788, 2.2017, 2.2098, 2.2601, 2.2796, 2.2856, 2.3201, 2.3767, 2.3854, 2.4252, 2.4484, 2.4979, 2.5267, 2.5249, 2.5473, 2.6038, 2.6287, 2.643, 2.663, 2.6891, 2.7246, 2.704, 2.6703, 2.6876, 2.657, 2.6596, 2.6411, 2.6138, 2.6245, 2.6453, 2.6597, 2.6547, 2.6589, 2.6777, 2.6592, 2.6411, 2.6553, 2.6688, 2.6807, 2.6801, 2.6528, 2.6233, 2.5915, 2.5549, 2.5616, 2.5666, 2.5584, 2.5783, 2.5851, 2.5598, 2.547, 2.5415, 2.5131, 2.5037, 2.4921, 2.4815, 2.47 ],
+          t0: 17310672e5,
+          t1: 17961264e5,
+          l: "Since launch"
+        }
+      };
+      var svg = root.querySelector(".lpc__draw svg"), paths = svg.querySelectorAll("path"), live = root.querySelector(".lpc__live");
+      var xs = root.querySelectorAll(".lpc__x"), XT = [ 0, 24, 48, 71, 95 ];
+      function ticksOf(d0, d1, count) {
+        var step0 = (d1 - d0) / count, power = Math.floor(Math.log10(step0)), err = step0 / Math.pow(10, power);
+        var step = (err >= Math.sqrt(50) ? 10 : err >= Math.sqrt(10) ? 5 : err >= Math.sqrt(2) ? 2 : 1) * Math.pow(10, power), out = [];
+        for (var k = Math.ceil(d0 / step); k * step <= d1 + 1e-9; k++) out.push(+(k * step).toFixed(6));
+        out.step = step;
+        return out;
+      }
+      function setRange(tf) {
+        var s = SERIES[tf];
+        if (!s) return;
+        TF = tf;
+        V = s.v;
+        LAST = V.length - 1;
+        T0 = s.t0;
+        T1 = s.t1;
+        restLabel = s.l;
+        var mn = Math.min.apply(null, V), mx = Math.max.apply(null, V), pad = (mx - mn) * .18 || .01;
+        D0 = mn - pad;
+        D1 = mx + pad;
+        var yf = function(v) {
+          return (D1 - v) / (D1 - D0);
+        };
+        var line = "M" + V.map(function(v, i) {
+          return i * 10 + " " + +(yf(v) * 200).toFixed(2);
+        }).join("L");
+        paths[0].setAttribute("d", line + "L950 200L0 200Z");
+        paths[1].setAttribute("d", line);
+        Array.prototype.forEach.call(plot.querySelectorAll(".lpc__grid"), function(g) {
+          g.parentNode.removeChild(g);
+        });
+        var tk = ticksOf(D0, D1, 4), dp = Math.max(2, -Math.floor(Math.log10(tk.step)));
+        tk.slice().reverse().forEach(function(t) {
+          var g = document.createElement("i");
+          g.className = "lpc__grid";
+          g.style.top = (yf(t) * 100).toFixed(3) + "%";
+          var b = document.createElement("b");
+          b.textContent = "$" + t.toFixed(dp);
+          g.appendChild(b);
+          plot.insertBefore(g, plot.firstChild);
+        });
+        Array.prototype.forEach.call(xs, function(el, k) {
+          el.textContent = tick(T0 + (T1 - T0) * XT[k] / LAST);
+        });
+        live.style.top = (yf(V[LAST]) * 100).toFixed(3) + "%";
+        root.setAttribute("aria-label", "TIER share price, " + restLabel.toLowerCase() + ". Use the arrow keys to read values.");
+        hide();
+      }
+      var tabs = root.querySelectorAll(".lpc__tabs span");
+      root.querySelector(".lpc__tabs").setAttribute("role", "tablist");
+      Array.prototype.forEach.call(tabs, function(tab) {
+        var tf = tab.textContent.trim();
+        tab.setAttribute("role", "tab");
+        tab.tabIndex = 0;
+        tab.setAttribute("aria-selected", tab.classList.contains("on") ? "true" : "false");
+        function pick() {
+          if (tf === TF) return;
+          cancelDemo();
+          Array.prototype.forEach.call(tabs, function(t) {
+            var on = t === tab;
+            t.classList.toggle("on", on);
+            t.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          setRange(tf);
+          if (!RM.matches) {
+            root.classList.remove("is-drawing");
+            root.classList.add("is-armed", "is-nodot");
+            void root.offsetWidth;
+            root.classList.add("is-drawing");
+            root.classList.remove("is-armed");
+            clearTimeout(dotTimer);
+            clearTimeout(drawTimer);
+            dotTimer = setTimeout(function() {
+              root.classList.remove("is-nodot");
+            }, 1050);
+            drawTimer = setTimeout(function() {
+              root.classList.remove("is-drawing");
+            }, 1450);
+          }
+        }
+        tab.addEventListener("click", pick);
+        tab.addEventListener("keydown", function(e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            pick();
+          }
+        });
+      });
       function cancelDemo() {
         if (raf) cancelAnimationFrame(raf);
         raf = null;
