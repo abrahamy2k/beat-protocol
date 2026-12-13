@@ -390,7 +390,28 @@ export function CandleChart() {
                   strokeLinejoin="round"
                 />
               ))}
-            {/* Line view: the closes, drawn in the accent like the vault chart. */}
+            {/* Line view: the closes, drawn in the accent over a soft fill, like the vault chart. */}
+            <defs>
+              <linearGradient id={`${clipId}-area`} x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="0%"
+                  stopColor="var(--color-accent-primary)"
+                  stopOpacity="0.24"
+                />
+                <stop
+                  offset="100%"
+                  stopColor="var(--color-accent-primary)"
+                  stopOpacity="0"
+                />
+              </linearGradient>
+            </defs>
+            <motion.path
+              d={`${candles.map((c, i) => `${i ? "L" : "M"}${i * step + step / 2} ${y(c.close)}`).join("")}L${(candles.length - 1) * step + step / 2} ${PRICE_H}L${step / 2} ${PRICE_H}Z`}
+              fill={`url(#${clipId}-area)`}
+              initial={false}
+              animate={{ opacity: view === "line" ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.25 }}
+            />
             <motion.path
               d={candles
                 .map(
