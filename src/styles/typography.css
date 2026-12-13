@@ -44,13 +44,12 @@
   text-transform: uppercase;
 }
 
+/* Buttons name the action or the blocker, so they read as a phrase: sentence case, kept under about 20 characters. */
 .t-button-lg {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 14px;
+  font-weight: 800;
+  font-size: 15px;
   line-height: 16px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .t-label-display {

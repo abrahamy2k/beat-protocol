@@ -7,7 +7,8 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; ref?
 
 const styles: Record<Variant, string> = {
   primary: "bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-pressed",
-  secondary: "border border-primary text-primary hover:bg-raised",
+  // Filled, never outlined. Lime is kept for the actions that move funds.
+  secondary: "bg-field text-primary hover:brightness-125",
   danger: "bg-negative text-on-accent hover:brightness-110",
   ghost: "text-secondary hover:text-primary",
   ink: "bg-canvas text-primary hover:bg-surface",

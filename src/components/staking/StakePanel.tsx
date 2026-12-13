@@ -5,12 +5,12 @@ import { AnimatePresence, motion } from "motion/react";
 import { AmountField } from "@/components/swap/AmountField";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
-import { CheckIcon, ChevronDownIcon, ExternalIcon } from "@/components/ui/icons";
-import { NetworkBadge } from "@/components/ui/NetworkBadge";
+import { CheckIcon, ExternalIcon } from "@/components/ui/icons";
+import { NetworkMenu } from "./NetworkMenu";
 import { Segmented } from "@/components/ui/Segmented";
 import { SummaryRow as Row } from "@/components/ui/SummaryRow";
 import { formatNumber, formatPercent, formatUsd } from "@/lib/format";
-import { COOLDOWN_DAYS, MIN_STAKE, NETWORKS, type NetworkId } from "@/lib/staking";
+import { COOLDOWN_DAYS, MIN_STAKE } from "@/lib/staking";
 import { INITIAL_BALANCES, NETWORK_FEE_USD, USD_PRICE } from "@/lib/swap";
 import { useReducedMotion } from "@/lib/use-media-query";
 import { useStake } from "./StakeContext";
@@ -109,24 +109,7 @@ export function StakePanel() {
     <section aria-label="Stake BEAT" className="overflow-hidden rounded-lg bg-surface">
       <header className="flex h-[52px] items-center justify-between gap-4 border-b border-line px-4">
         <h2 className="t-label-display whitespace-nowrap text-secondary">{tab === "Stake" ? "Stake BEAT" : "Unstake BEAT"}</h2>
-        <label className="tap-target t-label-sm flex items-center gap-2 whitespace-nowrap text-primary">
-          <span className="sr-only">Network</span>
-          <NetworkBadge id={network.id} size={16} />
-          <span aria-hidden="true">{network.name}</span>
-          <ChevronDownIcon size={16} />
-          <select
-            value={network.id}
-            onChange={(event) => setNetwork(event.target.value as NetworkId)}
-            disabled={busy || cooling > 0}
-            className="absolute inset-0 z-10 cursor-pointer opacity-0 disabled:cursor-not-allowed"
-          >
-            {NETWORKS.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}, Est. APY {formatPercent(item.apy)}
-              </option>
-            ))}
-          </select>
-        </label>
+        <NetworkMenu value={network} onChange={setNetwork} disabled={busy || cooling > 0} />
       </header>
 
       <AnimatePresence mode="wait" initial={false}>

@@ -1,13 +1,38 @@
 import type { ReactNode } from "react";
 
-/** Row of lime squares. The brand's separator. */
+/** Pixel heartbeat, 12 columns: flat, a small dip, the spike, the recovery. Rows are 4px steps from the top. */
+const BEAT = [[8], [8], [4], [8], [8], [0, 4], [12, 16], [8], [8], [4], [8], [8]];
+const DOT = 4;
+const PITCH = 12;
+const COLUMNS = 180;
+
+function dots(row: (column: number) => number[]) {
+  let d = "";
+  for (let i = 0; i < COLUMNS; i++) for (const y of row(i)) d += `M${i * PITCH} ${y}h${DOT}v${DOT}h-${DOT}z`;
+  return d;
+}
+
+const FLAT = dots(() => [8]);
+const TRACE = dots((i) => BEAT[i % BEAT.length]);
+
+/**
+ * The brand's separator: a row of small lime dots that drifts right, slowly.
+ * Every few seconds a heartbeat crosses it, like a monitor trace. Still with reduced motion.
+ */
 export function CheckerStrip() {
   return (
-    <div
-      aria-hidden="true"
-      className="h-2 w-full"
-      style={{ background: "repeating-linear-gradient(90deg, var(--color-accent-primary) 0 8px, transparent 8px 16px)" }}
-    />
+    <div aria-hidden="true" className="beat-strip relative h-5 w-full overflow-hidden">
+      {[
+        ["beat-strip-flat", FLAT],
+        ["beat-strip-trace", TRACE],
+      ].map(([layer, d]) => (
+        <div key={layer} className={`${layer} absolute inset-0`}>
+          <svg width={COLUMNS * PITCH} height="20" className="beat-strip-drift block max-w-none">
+            <path d={d} fill="var(--color-accent-primary)" />
+          </svg>
+        </div>
+      ))}
+    </div>
   );
 }
 
