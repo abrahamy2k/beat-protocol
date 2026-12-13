@@ -428,15 +428,10 @@
         bar.setAttribute("aria-label", "Primitive for " + PROP[active]);
         var hex = "";
         swatches.forEach(function(sw) {
-          var prim = sw.getAttribute("data-prim"), input = one("input", sw), html = "";
+          var prim = sw.getAttribute("data-prim"), input = one("input", sw);
           input.checked = map[active] === prim;
           if (input.checked) hex = sw.getAttribute("data-hex");
           input.setAttribute("aria-label", prim + ", " + sw.getAttribute("data-hex") + (REAL[active] === prim ? ", the Beat value" : ""));
-          for (var t = 1; t <= 4; t++) {
-            if (map[t] === prim) html += '<span class="sys2__sw-ref' + (t === active ? " is-sel" : "") + '"><b>0' + t + "</b></span>"; else if (REAL[t] === prim) html += '<span class="sys2__sw-ref is-home"><b>0' + t + "</b></span>";
-          }
-          var refs = one(".sys2__sw-refs", sw);
-          if (refs.innerHTML !== html) refs.innerHTML = html;
         });
         if (pickOut) pickOut.innerHTML = "<span>0" + active + " " + WORDS[active] + "</span><b>--" + map[active] + "</b><span>" + hex + "</span>";
         var on = changed();
