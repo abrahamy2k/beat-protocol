@@ -16,7 +16,7 @@ import { NetworkBadge } from "@/components/ui/NetworkBadge";
 import { Segmented } from "@/components/ui/Segmented";
 import { SummaryRow as Row } from "@/components/ui/SummaryRow";
 import { formatNumber, formatUsd } from "@/lib/format";
-import { NETWORK_FEE_USD } from "@/lib/swap";
+import { INITIAL_BALANCES, NETWORK_FEE_USD, STABLES, isStable, type Stable, type TokenSymbol } from "@/lib/swap";
 import { useWallet } from "@/components/wallet/WalletContext";
 
 const SHARE_PRICE = 2.47;
@@ -31,29 +31,32 @@ export function DepositPanel() {
   const { connected, openConnect } = useWallet();
   const [tab, setTab] = useState<Tab>("Deposit");
   const [amount, setAmount] = useState("5000");
-  const [usdc, setUsdc] = useState(46553.9);
+  // USDT deposits count 1:1 as USDC in this mock.
+  const [stable, setStable] = useState<Stable>("USDC");
+  const [balances, setBalances] = useState({ USDC: INITIAL_BALANCES.USDC, USDT: INITIAL_BALANCES.USDT });
   const [shares, setShares] = useState(0);
   const [step, setStep] = useState<Step>("idle");
-  const [received, setReceived] = useState(0);
+  const [receipt, setReceipt] = useState({ amount: 0, token: stable, shares: 0 });
 
   const value = Number(amount) || 0;
+  const balance = balances[stable];
   const tier = value / SHARE_PRICE;
   const empty = value <= 0;
-  const insufficient = connected && value > usdc;
+  const insufficient = connected && value > balance;
   const belowMin = !empty && value < MIN_DEPOSIT;
   const busy = step === "approving" || step === "depositing";
   const approved = step === "approved" || step === "depositing";
 
   const error = insufficient
-    ? `Insufficient USDC. Balance: ${formatNumber(usdc)} USDC`
+    ? `Insufficient ${stable}. Balance: ${formatNumber(balance)} ${stable}`
     : belowMin
-      ? `Minimum deposit is ${MIN_DEPOSIT} USDC`
+      ? `Minimum deposit is ${MIN_DEPOSIT} ${stable}`
       : undefined;
 
   const cta = empty
     ? { label: "Enter amount", disabled: true }
     : insufficient
-      ? { label: "Insufficient USDC", disabled: true }
+      ? { label: `Insufficient ${stable}`, disabled: true }
       : belowMin
         ? { label: "Below minimum", disabled: true }
         : step === "approving"
@@ -62,7 +65,7 @@ export function DepositPanel() {
             ? { label: "Depositing", disabled: true }
             : approved
               ? { label: "Deposit", disabled: false }
-              : { label: "Approve USDC", disabled: false };
+              : { label: `Approve ${stable}`, disabled: false };
 
   function submit() {
     if (step === "idle") {
@@ -72,9 +75,9 @@ export function DepositPanel() {
     }
     setStep("depositing");
     window.setTimeout(() => {
-      setUsdc((b) => b - value);
+      setBalances((b) => ({ ...b, [stable]: b[stable] - value }));
       setShares((s) => s + tier);
-      setReceived(tier);
+      setReceipt({ amount: value, token: stable, shares: tier });
       setStep("success");
     }, 1600);
   }
@@ -84,6 +87,10 @@ export function DepositPanel() {
     setStep("idle");
   }
 
+  function pickToken(token: TokenSymbol) {
+    if (isStable(token)) setStable(token);
+  }
+
   return (
     <section
       aria-label="Deposit into the TIER Vault"
@@ -91,7 +98,7 @@ export function DepositPanel() {
     >
       <header className="flex h-[52px] items-center justify-between border-b border-line px-4">
         <h2 className="t-label-display whitespace-nowrap text-secondary">
-          {tab === "Deposit" ? "Deposit USDC" : "Withdraw"}
+          {tab === "Deposit" ? `Deposit ${stable}` : "Withdraw"}
         </h2>
         <span className="t-label-sm flex items-center gap-2 whitespace-nowrap text-primary">
           <NetworkBadge id="eth" size={16} />
@@ -117,8 +124,8 @@ export function DepositPanel() {
               <div className="flex flex-col gap-2">
                 <p className="t-display-sm text-primary">Deposit confirmed</p>
                 <p className="t-body-md text-secondary">
-                  You deposited {formatNumber(value)} USDC and received{" "}
-                  {formatNumber(received)} TIER.
+                  You deposited {formatNumber(receipt.amount)} {receipt.token} and
+                  received {formatNumber(receipt.shares)} TIER.
                 </p>
               </div>
             </div>
@@ -162,8 +169,10 @@ export function DepositPanel() {
                 <>
                   <AmountField
                     label="Amount"
-                    token="USDC"
-                    balance={usdc}
+                    token={stable}
+                    tokens={STABLES}
+                    onTokenChange={pickToken}
+                    balance={balance}
                     balanceLabel={
                       connected ? "Balance" : "Connect to see balance"
                     }
@@ -286,7 +295,7 @@ export function DepositPanel() {
                   >
                     {shares > 0
                       ? "Deposited 1 Dec 2026. Withdrawals open 45 to 60 days later, between 15 Jan and 30 Jan 2027."
-                      : "Deposit USDC first. Your TIER unlocks 45 to 60 days after the deposit."}
+                      : "Make a deposit first. Your TIER unlocks 45 to 60 days after the deposit."}
                   </Alert>
                   <Button disabled>
                     {shares > 0 ? "Locked until 15 Jan" : "No deposit yet"}

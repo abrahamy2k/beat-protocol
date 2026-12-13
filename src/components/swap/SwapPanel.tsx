@@ -14,14 +14,18 @@ import {
 } from "@/components/ui/icons";
 import { formatNumber, formatPercent, formatUsd } from "@/lib/format";
 import {
+  ASSETS,
   HIGH_IMPACT,
   INITIAL_BALANCES,
   NETWORK_FEE_USD,
   SLIPPAGE,
+  STABLES,
   SWAP_FEE,
   USD_PRICE,
   getQuote,
-  other,
+  isStable,
+  type Asset,
+  type Stable,
   type TokenSymbol,
 } from "@/lib/swap";
 import { SummaryRow as Row } from "@/components/ui/SummaryRow";
@@ -41,16 +45,20 @@ type Receipt = {
 export function SwapPanel() {
   const reduceMotion = useReducedMotion();
   const { connected, openConnect } = useWallet();
-  const [from, setFrom] = useState<TokenSymbol>("BEAT");
+  const [asset, setAsset] = useState<Asset>("BEAT");
+  const [stable, setStable] = useState<Stable>("USDC");
+  // Sell an asset for a stable, or the other way round after a flip.
+  const [sellAsset, setSellAsset] = useState(true);
   const [amount, setAmount] = useState("1000");
   const [balances, setBalances] = useState(INITIAL_BALANCES);
   const [status, setStatus] = useState<Status>("idle");
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [flips, setFlips] = useState(0);
 
-  const to = other(from);
+  const from = sellAsset ? asset : stable;
+  const to = sellAsset ? stable : asset;
   const amountIn = Number(amount) || 0;
-  const quote = useMemo(() => getQuote(from, amountIn), [from, amountIn]);
+  const quote = useMemo(() => getQuote(from, to, amountIn), [from, to, amountIn]);
 
   const empty = amountIn <= 0;
   const insufficient = connected && amountIn > balances[from];
@@ -67,9 +75,14 @@ export function SwapPanel() {
           ? { label: "Swap anyway", disabled: false }
           : { label: "Swap", disabled: false };
 
+  function pickToken(token: TokenSymbol) {
+    if (isStable(token)) setStable(token);
+    else setAsset(token);
+  }
+
   function flip() {
     setFlips((n) => n + 1);
-    setFrom(to);
+    setSellAsset((state) => !state);
     setAmount(empty ? "" : String(Math.round(quote.amountOut * 100) / 100));
   }
 
@@ -165,6 +178,8 @@ export function SwapPanel() {
                 balanceLabel={connected ? "Balance" : "Connect to see balance"}
                 hideBalance={!connected}
                 token={from}
+                tokens={sellAsset ? ASSETS : STABLES}
+                onTokenChange={pickToken}
                 balance={balances[from]}
                 usdValue={amountIn * USD_PRICE[from]}
                 value={amount}
@@ -200,6 +215,8 @@ export function SwapPanel() {
                 balanceLabel={connected ? "Balance" : "Connect to see balance"}
                 hideBalance={!connected}
                 token={to}
+                tokens={sellAsset ? STABLES : ASSETS}
+                onTokenChange={pickToken}
                 balance={balances[to]}
                 usdValue={quote.amountOut * USD_PRICE[to]}
                 output={quote.amountOut}

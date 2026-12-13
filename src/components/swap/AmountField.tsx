@@ -1,15 +1,18 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ChevronDownIcon } from "@/components/ui/icons";
 import { RollingNumber } from "@/components/ui/RollingNumber";
 import { TokenIcon } from "@/components/ui/TokenIcon";
 import { formatNumber, formatUsd, splitDecimals } from "@/lib/format";
 import { sanitizeAmount, type TokenSymbol } from "@/lib/swap";
+import { TokenMenu } from "./TokenMenu";
 
 type Props = {
   label: string;
-  token: TokenSymbol | "TIER";
+  token: TokenSymbol;
+  /** Tokens the user can pick from. With fewer than two the chip is static. */
+  tokens?: TokenSymbol[];
+  onTokenChange?: (token: TokenSymbol) => void;
   balance: number;
   balanceLabel?: string;
   /** Hide the balance and its chips, for a disconnected wallet. */
@@ -30,7 +33,21 @@ function amountSize(chars: number) {
   return Math.max(16, Math.floor(165 / (0.6 * chars)));
 }
 
-export function AmountField({ label, token, balance, balanceLabel = "Balance", hideBalance, usdValue, value, onChange, output, error, disabled }: Props) {
+export function AmountField({
+  label,
+  token,
+  tokens,
+  onTokenChange,
+  balance,
+  balanceLabel = "Balance",
+  hideBalance,
+  usdValue,
+  value,
+  onChange,
+  output,
+  error,
+  disabled,
+}: Props) {
   const id = useId();
   const [focused, setFocused] = useState(false);
   const editable = onChange !== undefined;
@@ -85,11 +102,14 @@ export function AmountField({ label, token, balance, balanceLabel = "Balance", h
           )}
         </div>
 
-        <span className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-canvas py-1 pl-1 pr-3 text-primary">
-          <TokenIcon symbol={token} size={32} />
-          <span className="t-label-display">{token}</span>
-          <ChevronDownIcon size={16} />
-        </span>
+        {onTokenChange && tokens && tokens.length > 1 ? (
+          <TokenMenu value={token} options={tokens} onChange={onTokenChange} field={label} disabled={disabled} />
+        ) : (
+          <span className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-canvas py-1 pl-1 pr-3 text-primary">
+            <TokenIcon symbol={token} size={32} />
+            <span className="t-label-display">{token}</span>
+          </span>
+        )}
       </div>
 
       <div className="flex flex-col gap-2">
