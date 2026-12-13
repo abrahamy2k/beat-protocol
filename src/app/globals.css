@@ -244,3 +244,28 @@ body {
     animation: none;
   }
 }
+
+/* Pending dots: each pixel rises and lights in turn. */
+@keyframes pulse-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot {
+    animation: none;
+    opacity: 1;
+  }
+}

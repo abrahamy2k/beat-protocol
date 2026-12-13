@@ -1,12 +1,17 @@
 "use client";
 
+import { PulseDots } from "@/components/ui/PulseDots";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "@/lib/use-media-query";
 import { AmountField } from "@/components/swap/AmountField";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
-import { CheckIcon, ChevronDownIcon, ExternalIcon } from "@/components/ui/icons";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  ExternalIcon,
+} from "@/components/ui/icons";
 import { NetworkBadge } from "@/components/ui/NetworkBadge";
 import { Segmented } from "@/components/ui/Segmented";
 import { SummaryRow as Row } from "@/components/ui/SummaryRow";
@@ -80,9 +85,14 @@ export function DepositPanel() {
   }
 
   return (
-    <section aria-label="Deposit into the TIER Vault" className="overflow-hidden rounded-lg bg-surface">
+    <section
+      aria-label="Deposit into the TIER Vault"
+      className="overflow-hidden rounded-lg bg-surface"
+    >
       <header className="flex h-[52px] items-center justify-between border-b border-line px-4">
-        <h2 className="t-label-display whitespace-nowrap text-secondary">{tab === "Deposit" ? "Deposit USDC" : "Withdraw"}</h2>
+        <h2 className="t-label-display whitespace-nowrap text-secondary">
+          {tab === "Deposit" ? "Deposit USDC" : "Withdraw"}
+        </h2>
         <span className="t-label-sm flex items-center gap-2 whitespace-nowrap text-primary">
           <NetworkBadge id="eth" size={16} />
           ETH Mainnet
@@ -107,20 +117,25 @@ export function DepositPanel() {
               <div className="flex flex-col gap-2">
                 <p className="t-display-sm text-primary">Deposit confirmed</p>
                 <p className="t-body-md text-secondary">
-                  You deposited {formatNumber(value)} USDC and received {formatNumber(received)} TIER.
+                  You deposited {formatNumber(value)} USDC and received{" "}
+                  {formatNumber(received)} TIER.
                 </p>
               </div>
             </div>
             <dl className="flex flex-col gap-3">
               <Row label="Your TIER">
-                {formatNumber(shares)} <span className="text-secondary">TIER</span>
+                {formatNumber(shares)}{" "}
+                <span className="text-secondary">TIER</span>
               </Row>
               <Row label="Est. APY">11.30%</Row>
               <Row label="Unlocks">
                 15 to 30 Jan <span className="text-secondary">2027</span>
               </Row>
             </dl>
-            <a href="#" className="t-label-sm flex min-h-11 items-center gap-2 self-start text-primary underline underline-offset-4">
+            <a
+              href="#"
+              className="t-label-sm flex min-h-11 items-center gap-2 self-start text-primary underline underline-offset-4"
+            >
               View on explorer <ExternalIcon size={14} />
             </a>
             <Button variant="secondary" onClick={reset}>
@@ -128,16 +143,41 @@ export function DepositPanel() {
             </Button>
           </motion.div>
         ) : (
-          <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+          >
             <div className="flex flex-col gap-4 p-4">
-              <Segmented options={TABS} value={tab} onChange={setTab} label="Deposit or withdraw" />
+              <Segmented
+                options={TABS}
+                value={tab}
+                onChange={setTab}
+                label="Deposit or withdraw"
+              />
 
               {tab === "Deposit" ? (
                 <>
-                  <AmountField label="Amount" token="USDC" balance={usdc} balanceLabel={connected ? "Balance" : "Connect to see balance"} hideBalance={!connected} usdValue={value} value={amount} onChange={setAmount} disabled={busy} error={error} />
+                  <AmountField
+                    label="Amount"
+                    token="USDC"
+                    balance={usdc}
+                    balanceLabel={
+                      connected ? "Balance" : "Connect to see balance"
+                    }
+                    hideBalance={!connected}
+                    usdValue={value}
+                    value={amount}
+                    onChange={setAmount}
+                    disabled={busy}
+                    error={error}
+                  />
                   <dl className="flex flex-col gap-3">
                     <Row label="You'll get" info>
-                      {formatNumber(tier)} <span className="text-secondary">TIER</span>
+                      {formatNumber(tier)}{" "}
+                      <span className="text-secondary">TIER</span>
                     </Row>
                     <Row label="Share price" info>
                       {formatUsd(SHARE_PRICE)}
@@ -157,10 +197,18 @@ export function DepositPanel() {
                 </>
               ) : (
                 <>
-                  <AmountField label="Amount" token="TIER" balance={shares} balanceLabel="Deposited" usdValue={shares * SHARE_PRICE} output={shares} />
+                  <AmountField
+                    label="Amount"
+                    token="TIER"
+                    balance={shares}
+                    balanceLabel="Deposited"
+                    usdValue={shares * SHARE_PRICE}
+                    output={shares}
+                  />
                   <dl className="flex flex-col gap-3">
                     <Row label="You'll get" info>
-                      ≈ {formatNumber(shares * SHARE_PRICE)} <span className="text-secondary">USDC</span>
+                      ≈ {formatNumber(shares * SHARE_PRICE)}{" "}
+                      <span className="text-secondary">USDC</span>
                     </Row>
                     <Row label="Share price" info>
                       {formatUsd(SHARE_PRICE)}
@@ -168,7 +216,8 @@ export function DepositPanel() {
                     <Row label="Unlocks" info>
                       {shares > 0 ? (
                         <>
-                          15 to 30 Jan <span className="text-secondary">2027</span>
+                          15 to 30 Jan{" "}
+                          <span className="text-secondary">2027</span>
                         </>
                       ) : (
                         "After you deposit"
@@ -183,24 +232,43 @@ export function DepositPanel() {
               {tab === "Deposit" ? (
                 <>
                   {!empty && !error && (
-                    <ol className="t-label-sm flex items-center gap-3 text-secondary" aria-label="Steps">
-                      <li className={`flex items-center gap-2 ${approved ? "text-positive" : "text-primary"}`}>
-                        <span className={`flex size-5 items-center justify-center rounded-full ${approved ? "bg-positive text-on-accent" : "bg-raised"}`}>
+                    <ol
+                      className="t-label-sm flex items-center gap-3 text-secondary"
+                      aria-label="Steps"
+                    >
+                      <li
+                        className={`flex items-center gap-2 ${approved ? "text-positive" : "text-primary"}`}
+                      >
+                        <span
+                          className={`flex size-5 items-center justify-center rounded-full ${approved ? "bg-positive text-on-accent" : "bg-raised"}`}
+                        >
                           {approved ? <CheckIcon size={12} /> : "1"}
                         </span>
                         Approve
                       </li>
                       <li aria-hidden="true" className="h-px flex-1 bg-line" />
-                      <li className={`flex items-center gap-2 ${approved ? "text-primary" : ""}`}>
-                        <span className="flex size-5 items-center justify-center rounded-full bg-raised">2</span>
+                      <li
+                        className={`flex items-center gap-2 ${approved ? "text-primary" : ""}`}
+                      >
+                        <span className="flex size-5 items-center justify-center rounded-full bg-raised">
+                          2
+                        </span>
                         Deposit
                       </li>
                     </ol>
                   )}
-                  <Alert title="Locked until maturity">No withdrawals before maturity, 45 to 60 days after you deposit.</Alert>
+                  <Alert title="Locked until maturity">
+                    No withdrawals before maturity, 45 to 60 days after you
+                    deposit.
+                  </Alert>
                   {connected ? (
-                    <Button disabled={cta.disabled} onClick={submit} aria-busy={busy}>
+                    <Button
+                      disabled={cta.disabled}
+                      onClick={submit}
+                      aria-busy={busy}
+                    >
                       {cta.label}
+                      {busy && <PulseDots />}
                     </Button>
                   ) : (
                     <Button onClick={openConnect}>Connect wallet</Button>
@@ -208,12 +276,21 @@ export function DepositPanel() {
                 </>
               ) : (
                 <>
-                  <Alert tone={shares > 0 ? "warning" : "info"} title={shares > 0 ? "Locked until maturity" : "Nothing to withdraw yet"}>
+                  <Alert
+                    tone={shares > 0 ? "warning" : "info"}
+                    title={
+                      shares > 0
+                        ? "Locked until maturity"
+                        : "Nothing to withdraw yet"
+                    }
+                  >
                     {shares > 0
                       ? "Deposited 1 Dec 2026. Withdrawals open 45 to 60 days later, between 15 Jan and 30 Jan 2027."
                       : "Deposit USDC first. Your TIER unlocks 45 to 60 days after the deposit."}
                   </Alert>
-                  <Button disabled>{shares > 0 ? "Locked until 15 Jan" : "No deposit yet"}</Button>
+                  <Button disabled>
+                    {shares > 0 ? "Locked until 15 Jan" : "No deposit yet"}
+                  </Button>
                 </>
               )}
             </div>

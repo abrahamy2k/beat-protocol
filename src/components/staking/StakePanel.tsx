@@ -1,5 +1,6 @@
 "use client";
 
+import { PulseDots } from "@/components/ui/PulseDots";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { AmountField } from "@/components/swap/AmountField";
@@ -27,7 +28,8 @@ type Status = "idle" | "pending" | "success";
 function Beat({ value, decimals = 2 }: { value: number; decimals?: number }) {
   return (
     <>
-      {formatNumber(value, decimals)} <span className="text-secondary">BEAT</span>
+      {formatNumber(value, decimals)}{" "}
+      <span className="text-secondary">BEAT</span>
     </>
   );
 }
@@ -50,8 +52,15 @@ export function StakePanel() {
   const unstakeValue = Number(unstakeAmount) || 0;
 
   const stakeError =
-    connected && value > balance ? `Insufficient BEAT. Balance: ${formatNumber(balance, 2, 5)} BEAT` : value > 0 && value < MIN_STAKE ? `Minimum stake is ${MIN_STAKE} BEAT` : undefined;
-  const unstakeError = unstakeValue > staked ? `You have ${formatNumber(staked)} BEAT staked` : undefined;
+    connected && value > balance
+      ? `Insufficient BEAT. Balance: ${formatNumber(balance, 2, 5)} BEAT`
+      : value > 0 && value < MIN_STAKE
+        ? `Minimum stake is ${MIN_STAKE} BEAT`
+        : undefined;
+  const unstakeError =
+    unstakeValue > staked
+      ? `You have ${formatNumber(staked)} BEAT staked`
+      : undefined;
 
   const stakeCta =
     value <= 0
@@ -106,10 +115,19 @@ export function StakePanel() {
   }
 
   return (
-    <section aria-label="Stake BEAT" className="overflow-hidden rounded-lg bg-surface">
+    <section
+      aria-label="Stake BEAT"
+      className="overflow-hidden rounded-lg bg-surface"
+    >
       <header className="flex h-[52px] items-center justify-between gap-4 border-b border-line px-4">
-        <h2 className="t-label-display whitespace-nowrap text-secondary">{tab === "Stake" ? "Stake BEAT" : "Unstake BEAT"}</h2>
-        <NetworkMenu value={network} onChange={setNetwork} disabled={busy || cooling > 0} />
+        <h2 className="t-label-display whitespace-nowrap text-secondary">
+          {tab === "Stake" ? "Stake BEAT" : "Unstake BEAT"}
+        </h2>
+        <NetworkMenu
+          value={network}
+          onChange={setNetwork}
+          disabled={busy || cooling > 0}
+        />
       </header>
 
       <AnimatePresence mode="wait" initial={false}>
@@ -129,7 +147,8 @@ export function StakePanel() {
               <div className="flex flex-col gap-2">
                 <p className="t-display-sm text-primary">Stake confirmed</p>
                 <p className="t-body-md text-secondary">
-                  You staked {formatNumber(receipt)} BEAT on {network.name}. Rewards start with the next block.
+                  You staked {formatNumber(receipt)} BEAT on {network.name}.
+                  Rewards start with the next block.
                 </p>
               </div>
             </div>
@@ -142,7 +161,10 @@ export function StakePanel() {
                 <Beat value={staked * network.apy} />
               </Row>
             </dl>
-            <a href="#" className="t-label-sm flex min-h-11 items-center gap-2 self-start text-primary underline underline-offset-4">
+            <a
+              href="#"
+              className="t-label-sm flex min-h-11 items-center gap-2 self-start text-primary underline underline-offset-4"
+            >
               View on explorer <ExternalIcon size={14} />
             </a>
             <Button variant="secondary" onClick={done}>
@@ -150,9 +172,20 @@ export function StakePanel() {
             </Button>
           </motion.div>
         ) : (
-          <motion.div key={`${tab}-${cooling > 0}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+          <motion.div
+            key={`${tab}-${cooling > 0}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+          >
             <div className="flex flex-col gap-4 p-4">
-              <Segmented options={TABS} value={tab} onChange={setTab} label="Stake or unstake" />
+              <Segmented
+                options={TABS}
+                value={tab}
+                onChange={setTab}
+                label="Stake or unstake"
+              />
 
               {tab === "Stake" && (
                 <>
@@ -160,7 +193,9 @@ export function StakePanel() {
                     label="Amount"
                     token="BEAT"
                     balance={balance}
-                    balanceLabel={connected ? "Balance" : "Connect to see balance"}
+                    balanceLabel={
+                      connected ? "Balance" : "Connect to see balance"
+                    }
                     hideBalance={!connected}
                     usdValue={value * USD_PRICE.BEAT}
                     value={amount}
@@ -179,7 +214,8 @@ export function StakePanel() {
                       <Beat value={value * network.apy} />
                     </Row>
                     <Row label="Cooldown" info>
-                      {COOLDOWN_DAYS} <span className="text-secondary">days</span>
+                      {COOLDOWN_DAYS}{" "}
+                      <span className="text-secondary">days</span>
                     </Row>
                     <Row label="Network fee" info>
                       ≈ {formatUsd(NETWORK_FEE_USD)}
@@ -203,10 +239,14 @@ export function StakePanel() {
                   />
                   <dl className="flex flex-col gap-3">
                     <Row label="Still staked">
-                      <Beat value={Math.max(staked - unstakeValue, 0)} decimals={staked > 0 ? 2 : 0} />
+                      <Beat
+                        value={Math.max(staked - unstakeValue, 0)}
+                        decimals={staked > 0 ? 2 : 0}
+                      />
                     </Row>
                     <Row label="Cooldown" info>
-                      {COOLDOWN_DAYS} <span className="text-secondary">days</span>
+                      {COOLDOWN_DAYS}{" "}
+                      <span className="text-secondary">days</span>
                     </Row>
                     <Row label="Withdrawable on" info>
                       {staked > 0 ? UNLOCK : "After the cooldown"}
@@ -221,11 +261,21 @@ export function StakePanel() {
                   <div className="flex flex-col gap-3">
                     <p className="t-label-display text-secondary">Cooldown</p>
                     <p className="t-data-xl text-primary">
-                      {COOLDOWN_DAYS} <span className="t-data-lg text-secondary">days left</span>
+                      {COOLDOWN_DAYS}{" "}
+                      <span className="t-data-lg text-secondary">
+                        days left
+                      </span>
                     </p>
-                    <div role="img" aria-label={`Day 1 of ${COOLDOWN_DAYS}`} className="flex gap-1">
+                    <div
+                      role="img"
+                      aria-label={`Day 1 of ${COOLDOWN_DAYS}`}
+                      className="flex gap-1"
+                    >
                       {Array.from({ length: COOLDOWN_DAYS }, (_, day) => (
-                        <span key={day} className={`h-2 flex-1 rounded-[1px] ${day === 0 ? "bg-accent" : "bg-raised"}`} />
+                        <span
+                          key={day}
+                          className={`h-2 flex-1 rounded-[1px] ${day === 0 ? "bg-accent" : "bg-raised"}`}
+                        />
                       ))}
                     </div>
                     <p className="t-label-sm flex justify-between text-secondary">
@@ -251,10 +301,18 @@ export function StakePanel() {
             <div className="flex flex-col gap-4 border-t border-line p-4">
               {tab === "Stake" && (
                 <>
-                  <Alert title={`Unstaking takes ${COOLDOWN_DAYS} days`}>During the cooldown your BEAT earns no rewards and cannot be moved.</Alert>
+                  <Alert title={`Unstaking takes ${COOLDOWN_DAYS} days`}>
+                    During the cooldown your BEAT earns no rewards and cannot be
+                    moved.
+                  </Alert>
                   {connected ? (
-                    <Button disabled={stakeCta.disabled} onClick={stake} aria-busy={busy}>
+                    <Button
+                      disabled={stakeCta.disabled}
+                      onClick={stake}
+                      aria-busy={busy}
+                    >
                       {stakeCta.label}
+                      {busy && <PulseDots />}
                     </Button>
                   ) : (
                     <Button onClick={openConnect}>Connect wallet</Button>
@@ -263,19 +321,34 @@ export function StakePanel() {
               )}
               {tab === "Unstake" && cooling <= 0 && (
                 <>
-                  <Alert tone={staked > 0 ? "warning" : "info"} title={staked > 0 ? "No rewards during cooldown" : "Nothing staked yet"}>
+                  <Alert
+                    tone={staked > 0 ? "warning" : "info"}
+                    title={
+                      staked > 0
+                        ? "No rewards during cooldown"
+                        : "Nothing staked yet"
+                    }
+                  >
                     {staked > 0
                       ? `Your BEAT stops earning today and cannot be moved until ${UNLOCK}.`
                       : "Stake BEAT first. You can start a cooldown on any part of it later."}
                   </Alert>
-                  <Button disabled={unstakeCta.disabled} onClick={startCooldown} aria-busy={busy}>
+                  <Button
+                    disabled={unstakeCta.disabled}
+                    onClick={startCooldown}
+                    aria-busy={busy}
+                  >
                     {unstakeCta.label}
+                    {busy && <PulseDots />}
                   </Button>
                 </>
               )}
               {tab === "Unstake" && cooling > 0 && (
                 <>
-                  <Alert title="No rewards during cooldown">You can cancel and keep staking. A new unstake starts the {COOLDOWN_DAYS} days again.</Alert>
+                  <Alert title="No rewards during cooldown">
+                    You can cancel and keep staking. A new unstake starts the{" "}
+                    {COOLDOWN_DAYS} days again.
+                  </Alert>
                   <Button disabled>Withdraw on 15 Dec</Button>
                   <Button variant="secondary" onClick={cancelCooldown}>
                     Cancel unstake

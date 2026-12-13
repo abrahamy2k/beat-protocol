@@ -4,7 +4,14 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "@/lib/use-media-query";
 import { Button } from "@/components/ui/Button";
-import { CheckIcon, ExternalIcon, RefreshIcon, SettingsIcon, SwapVerticalIcon, WarningIcon } from "@/components/ui/icons";
+import {
+  CheckIcon,
+  ExternalIcon,
+  RefreshIcon,
+  SettingsIcon,
+  SwapVerticalIcon,
+  WarningIcon,
+} from "@/components/ui/icons";
 import { formatNumber, formatPercent, formatUsd } from "@/lib/format";
 import {
   HIGH_IMPACT,
@@ -19,11 +26,17 @@ import {
 } from "@/lib/swap";
 import { SummaryRow as Row } from "@/components/ui/SummaryRow";
 import { AmountField } from "./AmountField";
+import { PulseDots } from "@/components/ui/PulseDots";
 import { useWallet } from "@/components/wallet/WalletContext";
 
 type Status = "idle" | "pending" | "success";
 
-type Receipt = { from: TokenSymbol; to: TokenSymbol; sold: number; bought: number };
+type Receipt = {
+  from: TokenSymbol;
+  to: TokenSymbol;
+  sold: number;
+  bought: number;
+};
 
 export function SwapPanel() {
   const reduceMotion = useReducedMotion();
@@ -64,7 +77,11 @@ export function SwapPanel() {
     setStatus("pending");
     const done = { from, to, sold: amountIn, bought: quote.amountOut };
     window.setTimeout(() => {
-      setBalances((b) => ({ ...b, [from]: b[from] - done.sold, [to]: b[to] + done.bought }));
+      setBalances((b) => ({
+        ...b,
+        [from]: b[from] - done.sold,
+        [to]: b[to] + done.bought,
+      }));
       setReceipt(done);
       setStatus("success");
     }, 1600);
@@ -77,10 +94,17 @@ export function SwapPanel() {
   }
 
   return (
-    <section aria-label="Swap" className="overflow-hidden rounded-lg bg-surface">
+    <section
+      aria-label="Swap"
+      className="overflow-hidden rounded-lg bg-surface"
+    >
       <header className="flex h-[52px] items-center justify-between border-b border-line px-4">
         <h2 className="t-label-display text-secondary">Swap</h2>
-        <button type="button" aria-label="Slippage settings" className="tap-target rounded-xs text-secondary transition-colors hover:text-primary">
+        <button
+          type="button"
+          aria-label="Slippage settings"
+          className="tap-target rounded-xs text-secondary transition-colors hover:text-primary"
+        >
           <SettingsIcon />
         </button>
       </header>
@@ -102,19 +126,25 @@ export function SwapPanel() {
               <div className="flex flex-col gap-2">
                 <p className="t-display-sm text-primary">Swap confirmed</p>
                 <p className="t-body-md text-secondary">
-                  You sold {formatNumber(receipt.sold)} {receipt.from} and received {formatNumber(receipt.bought)} {receipt.to}.
+                  You sold {formatNumber(receipt.sold)} {receipt.from} and
+                  received {formatNumber(receipt.bought)} {receipt.to}.
                 </p>
               </div>
             </div>
             <dl className="flex flex-col gap-3">
               <Row label={`${receipt.from} balance`}>
-                {formatNumber(balances[receipt.from], 2, 5)} <span className="text-secondary">{receipt.from}</span>
+                {formatNumber(balances[receipt.from], 2, 5)}{" "}
+                <span className="text-secondary">{receipt.from}</span>
               </Row>
               <Row label={`${receipt.to} balance`}>
-                {formatNumber(balances[receipt.to])} <span className="text-secondary">{receipt.to}</span>
+                {formatNumber(balances[receipt.to])}{" "}
+                <span className="text-secondary">{receipt.to}</span>
               </Row>
             </dl>
-            <a href="#" className="t-label-sm flex min-h-11 items-center gap-2 self-start text-primary underline underline-offset-4">
+            <a
+              href="#"
+              className="t-label-sm flex min-h-11 items-center gap-2 self-start text-primary underline underline-offset-4"
+            >
               View on explorer <ExternalIcon size={14} />
             </a>
             <Button variant="secondary" onClick={reset}>
@@ -122,7 +152,13 @@ export function SwapPanel() {
             </Button>
           </motion.div>
         ) : (
-          <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+          <motion.div
+            key="form"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
             <div className="flex flex-col gap-4 p-4">
               <AmountField
                 label="Sell"
@@ -134,7 +170,11 @@ export function SwapPanel() {
                 value={amount}
                 onChange={setAmount}
                 disabled={pending}
-                error={insufficient ? `Insufficient ${from}. Balance: ${formatNumber(balances[from])} ${from}` : undefined}
+                error={
+                  insufficient
+                    ? `Insufficient ${from}. Balance: ${formatNumber(balances[from])} ${from}`
+                    : undefined
+                }
               />
 
               <div className="flex justify-center">
@@ -144,23 +184,39 @@ export function SwapPanel() {
                   onClick={flip}
                   disabled={pending}
                   animate={{ rotate: flips * 180 }}
-                  transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 22 }}
+                  transition={
+                    reduceMotion
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 300, damping: 22 }
+                  }
                   className="tap-target flex size-8 items-center justify-center rounded-full bg-raised text-primary transition-colors hover:bg-field"
                 >
                   <SwapVerticalIcon />
                 </motion.button>
               </div>
 
-              <AmountField label="Buy" balanceLabel={connected ? "Balance" : "Connect to see balance"} hideBalance={!connected} token={to} balance={balances[to]} usdValue={quote.amountOut * USD_PRICE[to]} output={quote.amountOut} />
+              <AmountField
+                label="Buy"
+                balanceLabel={connected ? "Balance" : "Connect to see balance"}
+                hideBalance={!connected}
+                token={to}
+                balance={balances[to]}
+                usdValue={quote.amountOut * USD_PRICE[to]}
+                output={quote.amountOut}
+              />
 
               <dl className="flex flex-col gap-3">
                 <Row label="Rate">
                   <span className="flex items-center gap-2">
-                    <RefreshIcon size={14} className="text-secondary" />1 {from} = {formatNumber(quote.rate, 2, 4)} <span className="text-secondary">{to}</span>
+                    <RefreshIcon size={14} className="text-secondary" />1 {from}{" "}
+                    = {formatNumber(quote.rate, 2, 4)}{" "}
+                    <span className="text-secondary">{to}</span>
                   </span>
                 </Row>
                 <Row label="Price impact" info>
-                  <span className={highImpact ? "text-negative" : undefined}>{formatPercent(empty ? 0 : quote.priceImpact)}</span>
+                  <span className={highImpact ? "text-negative" : undefined}>
+                    {formatPercent(empty ? 0 : quote.priceImpact)}
+                  </span>
                 </Row>
                 {!empty && (
                   <>
@@ -168,7 +224,8 @@ export function SwapPanel() {
                       {formatPercent(SLIPPAGE)}
                     </Row>
                     <Row label="Min received" info>
-                      {formatNumber(quote.minReceived)} <span className="text-secondary">{to}</span>
+                      {formatNumber(quote.minReceived)}{" "}
+                      <span className="text-secondary">{to}</span>
                     </Row>
                   </>
                 )}
@@ -188,18 +245,27 @@ export function SwapPanel() {
 
             <div className="flex flex-col gap-4 border-t border-line p-4">
               {highImpact && !insufficient && (
-                <div role="alert" className="flex gap-3 rounded-md bg-raised p-3">
+                <div
+                  role="alert"
+                  className="flex gap-3 rounded-md bg-raised p-3"
+                >
                   <WarningIcon className="mt-0.5 shrink-0 text-warning" />
                   <div className="flex flex-col gap-1">
                     <p className="t-body-sm text-primary">High price impact</p>
                     <p className="t-body-sm text-secondary">
-                      This trade moves the pool price by {formatPercent(quote.priceImpact)}. Try a smaller amount.
+                      This trade moves the pool price by{" "}
+                      {formatPercent(quote.priceImpact)}. Try a smaller amount.
                     </p>
                   </div>
                 </div>
               )}
               {connected ? (
-                <Button variant={highImpact && !insufficient ? "danger" : "primary"} disabled={cta.disabled} onClick={submit} aria-busy={pending}>
+                <Button
+                  variant={highImpact && !insufficient ? "danger" : "primary"}
+                  disabled={cta.disabled}
+                  onClick={submit}
+                  aria-busy={pending}
+                >
                   {cta.label}
                   {pending && <PulseDots />}
                 </Button>
@@ -211,21 +277,5 @@ export function SwapPanel() {
         )}
       </AnimatePresence>
     </section>
-  );
-}
-
-/** Three squares that beat in sequence while a transaction is pending. */
-function PulseDots() {
-  return (
-    <span className="flex gap-1" aria-hidden="true">
-      {[0, 1, 2].map((i) => (
-        <motion.span
-          key={i}
-          className="size-1.5 bg-current"
-          animate={{ opacity: [0.25, 1, 0.25] }}
-          transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15 }}
-        />
-      ))}
-    </span>
   );
 }
