@@ -220,3 +220,27 @@ body {
     -webkit-mask-image: none;
   }
 }
+
+/* Centre cell of the pixel motif: two beats, then a rest. */
+@keyframes motif-beat {
+  0%,
+  12%,
+  24%,
+  100% {
+    opacity: 1;
+  }
+  6%,
+  18% {
+    opacity: 0.25;
+  }
+}
+
+.motif-beat {
+  animation: motif-beat 4.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motif-beat {
+    animation: none;
+  }
+}

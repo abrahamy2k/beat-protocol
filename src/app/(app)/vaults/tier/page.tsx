@@ -33,10 +33,10 @@ const STATS = [
 ];
 
 const ESSENTIALS = [
-  { title: "Structured yield", body: "USDC goes into a defined strategy with a set term." },
-  { title: "BEAT rewards", body: "1.75% in BEAT on top of the 9.55% est. base." },
-  { title: "TIER shares", body: "Your deposit becomes TIER. Share price moves both ways." },
-  { title: "Set maturity", body: "Funds unlock after 45 to 60 days." },
+  { title: "Structured yield", body: "USDC goes into a defined strategy with a set term.", figure: "9.55%", unit: "est. base" },
+  { title: "BEAT rewards", body: "1.75% in BEAT on top of the 9.55% est. base.", figure: "+1.75%", unit: "in BEAT" },
+  { title: "TIER shares", body: "Your deposit becomes TIER. Share price moves both ways.", figure: "$2.47", unit: "share price" },
+  { title: "Set maturity", body: "Funds unlock after 45 to 60 days.", figure: "45 to 60", unit: "days" },
 ];
 
 const STEPS = [
@@ -148,11 +148,22 @@ export default function TierVaultPage() {
                   {ESSENTIALS.map((card, index) => (
                     <li
                       key={card.title}
-                      className={`flex min-h-[200px] flex-col gap-3 rounded-lg p-6 ${index === 0 ? "bg-accent text-on-accent" : "bg-surface text-primary"}`}
+                      className={`flex min-h-[240px] flex-col gap-3 rounded-lg p-6 ${index === 0 ? "bg-accent text-on-accent" : "bg-surface text-primary"}`}
                     >
                       <span className="t-label-sm opacity-70">0{index + 1}</span>
                       <h3 className="t-display-sm">{card.title}</h3>
                       <p className={`t-body-sm ${index === 0 ? "" : "text-secondary"}`}>{card.body}</p>
+                      <div className="mt-auto flex items-end justify-between gap-4 pt-6">
+                        <p className="flex items-baseline gap-2">
+                          <span className="t-data-xl">{card.figure}</span>
+                          <span className={`t-label-sm ${index === 0 ? "opacity-70" : "text-secondary"}`}>{card.unit}</span>
+                        </p>
+                        {/* The brand's pixel motif. Its centre beats like the live point on the chart. */}
+                        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" className={`shrink-0 ${index === 0 ? "text-on-accent" : "text-accent"}`}>
+                          <path d="M0 0h8v8H0zM16 0h8v8h-8zM0 16h8v8H0zM16 16h8v8h-8z" fill="currentColor" />
+                          <rect x="8" y="8" width="8" height="8" fill="currentColor" className="motif-beat" style={{ animationDelay: `${index * 0.6}s` }} />
+                        </svg>
+                      </div>
                     </li>
                   ))}
                 </ul>
