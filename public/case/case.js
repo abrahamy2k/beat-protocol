@@ -397,7 +397,7 @@
       }
       function point(t, prim) {
         map[t] = prim;
-        if (prim === REAL[t]) root.style.removeProperty(PROP[t]); else root.style.setProperty(PROP[t], "var(--" + prim + ")");
+        if (prim === REAL[t]) root.style.removeProperty(PROP[t]); else root.style.setProperty(PROP[t], prim.charAt(0) === "#" ? prim : "var(--" + prim + ")");
       }
       function arcs(r) {
         var w = FW - 1, h = FH - 1, x = .5, y = .5, rr = Math.max(0, r - .5);
@@ -443,7 +443,7 @@
       var opener = null;
       function popFoot() {
         var t = popT, val = t < 5 ? map[t] : radius + "px", beat = t < 5 ? REAL[t] : REAL[t] + "px";
-        one("[data-pop-val]", pop).textContent = (t < 5 ? "--" : "") + val;
+        one("[data-pop-val]", pop).textContent = (t < 5 && val.charAt(0) !== "#" ? "--" : "") + val;
         one("[data-pop-beat]", pop).textContent = val === beat ? "Beat value" : "Beat: " + beat;
       }
       function place() {
@@ -502,6 +502,14 @@
           popRadii.forEach(function(i) {
             i.checked = +i.value === radius;
           });
+        }
+        if (typeof anyWrap !== "undefined" && t < 5) {
+          var custom = map[t].charAt(0) === "#";
+          anyWrap.classList.toggle("is-on", custom);
+          if (custom) {
+            anyIn.value = map[t];
+            anyWrap.style.setProperty("--any", map[t]);
+          }
         }
         popFoot();
         pop.hidden = false;
@@ -615,6 +623,57 @@
         }
         refresh();
         say("Back to the Beat values");
+      });
+      var fieldEl = one(".sys2__field");
+      function partAt(e) {
+        var el = e.target;
+        if (el.closest(".sys2__chip")) return 1;
+        if (el.closest(".sys2__dec")) return 2;
+        if (el.closest(".sys2__int")) return 3;
+        var r = fieldEl.getBoundingClientRect(), k = r.width / FW, c = (radius + 10) * k;
+        var dx = Math.min(e.clientX - r.left, r.right - e.clientX), dy = Math.min(e.clientY - r.top, r.bottom - e.clientY);
+        return dx < c && dy < c ? 5 : 4;
+      }
+      fieldEl.addEventListener("pointermove", function(e) {
+        if (!mouse(e)) return;
+        var t = partAt(e);
+        if (hover !== t) {
+          hover = t;
+          hot();
+        }
+      });
+      fieldEl.addEventListener("pointerleave", function(e) {
+        if (mouse(e)) {
+          hover = 0;
+          hot();
+        }
+      });
+      fieldEl.addEventListener("click", function(e) {
+        var t = partAt(e);
+        pinnedT = t;
+        openPop(t, pins[t]);
+      });
+      var anyWrap = document.createElement("label");
+      anyWrap.className = "sys2__opt sys2__opt--any";
+      anyWrap.innerHTML = '<input class="sys2__in sys2__any" type="color" value="#b5ea5b" aria-label="Any colour"><i></i>';
+      one("[data-pop-colors]", pop).appendChild(anyWrap);
+      var anyIn = one("input", anyWrap);
+      anyIn.addEventListener("input", function() {
+        if (!popT || popT > 4) return;
+        var hex = anyIn.value.toLowerCase();
+        point(popT, hex);
+        popColors.forEach(function(i) {
+          i.checked = false;
+        });
+        anyWrap.classList.add("is-on");
+        anyWrap.style.setProperty("--any", hex);
+        refresh();
+        say(PROP[popT] + " is " + hex);
+      });
+      popColors.forEach(function(i) {
+        i.addEventListener("change", function() {
+          anyWrap.classList.remove("is-on");
+        });
       });
       root.addEventListener("keydown", function(e) {
         if (e.key === "Escape" && popT) {
