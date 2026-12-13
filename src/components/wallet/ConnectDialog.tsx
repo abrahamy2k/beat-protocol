@@ -2,14 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import WalletCoinbase from "@web3icons/react/icons/wallets/WalletCoinbase";
+import WalletLedger from "@web3icons/react/icons/wallets/WalletLedger";
+import WalletMetamask from "@web3icons/react/icons/wallets/WalletMetamask";
+import WalletWalletConnect from "@web3icons/react/icons/wallets/WalletWalletConnect";
 import { useReducedMotion } from "@/lib/use-media-query";
 import { useWallet } from "./WalletContext";
 
+// Wallet marks come from @web3icons and belong to their owners. They only name the option.
 const WALLETS = [
-  { name: "MetaMask", tag: "Detected" },
-  { name: "WalletConnect", tag: "QR code" },
-  { name: "Coinbase Wallet", tag: "Install" },
-  { name: "Ledger", tag: "Hardware" },
+  { name: "MetaMask", tag: "Detected", Mark: WalletMetamask },
+  { name: "WalletConnect", tag: "QR code", Mark: WalletWalletConnect },
+  { name: "Coinbase Wallet", tag: "Install", Mark: WalletCoinbase },
+  { name: "Ledger", tag: "Hardware", Mark: WalletLedger },
 ];
 
 function Chevron() {
@@ -113,10 +118,7 @@ export function ConnectDialog() {
                         waiting ? "bg-field" : "bg-raised hover:bg-field"
                       }`}
                     >
-                      {/* Neutral monogram. The official wallet marks belong to their owners. */}
-                      <span aria-hidden="true" className="t-label-display flex size-8 shrink-0 items-center justify-center rounded-sm bg-canvas text-primary">
-                        {wallet.name[0]}
-                      </span>
+                      <wallet.Mark variant="background" size={32} aria-hidden="true" className="shrink-0 rounded-sm" />
                       <span className="t-body-md flex-1 text-primary">{wallet.name}</span>
                       {waiting ? (
                         <span className="t-label-sm flex items-center gap-2 text-primary">
