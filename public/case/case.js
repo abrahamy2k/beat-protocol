@@ -2137,7 +2137,33 @@
         flip.classList.remove("is-down");
         fx.classList.remove("is-down");
       }
+      var CELLS = [ [ 1, 0 ], [ 3, 0 ], [ 0, 1 ], [ 2, 1 ], [ 4, 1 ], [ 1, 2 ], [ 3, 2 ], [ 2, 3 ] ];
+      var mark = '<svg viewBox="0 0 32 26" aria-hidden="true">' + CELLS.map(function(c) {
+        return '<rect x="' + c[0] * 6.4 + '" y="' + (.2 + c[1] * 6.4) + '" width="6.4" height="6.4"/>';
+      }).join("") + "</svg>";
+      function burst() {
+        var t = tile.getBoundingClientRect(), r = fx.getBoundingClientRect();
+        var n = 5 + Math.floor(Math.random() * 3);
+        for (var k = 0; k < n; k++) {
+          var h = document.createElement("span");
+          h.className = "coin-heart" + (Math.random() < .5 ? " is-ink" : "");
+          h.innerHTML = mark;
+          var w = 14 + Math.random() * 16;
+          h.style.width = w.toFixed(0) + "px";
+          h.style.left = (r.left - t.left + r.width * (.18 + Math.random() * .64) - w / 2).toFixed(0) + "px";
+          h.style.top = (r.top - t.top + r.height * (.3 + Math.random() * .3)).toFixed(0) + "px";
+          h.style.setProperty("--hx", ((Math.random() - .5) * 60).toFixed(0) + "px");
+          h.style.setProperty("--hr", ((Math.random() - .5) * 40).toFixed(0) + "deg");
+          h.style.animationDelay = (k * 60 + Math.random() * 80).toFixed(0) + "ms";
+          h.style.animationDuration = (1100 + Math.random() * 600).toFixed(0) + "ms";
+          h.addEventListener("animationend", function() {
+            this.remove();
+          });
+          tile.appendChild(h);
+        }
+      }
       fx.addEventListener("pointerdown", down);
+      fx.addEventListener("pointerdown", burst);
       window.addEventListener("pointerup", up);
       window.addEventListener("pointercancel", up);
     })();
