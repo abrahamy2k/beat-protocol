@@ -2150,6 +2150,71 @@
         io.observe(e);
       });
     })();
+    (function() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var NS = "http://www.w3.org/2000/svg";
+      var root = document.documentElement;
+      root.classList.add("bp-beat");
+      var seams = Array.prototype.slice.call(document.querySelectorAll(".beat-case .seam .beat-strip"));
+      function scrub() {
+        var vh = window.innerHeight;
+        seams.forEach(function(s) {
+          var r = s.getBoundingClientRect();
+          if (r.bottom < -50 || r.top > vh + 50) return;
+          var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+          s.style.setProperty("--beat-x", Math.round(-200 + p * (r.width + 400)) + "px");
+        });
+      }
+      var ticking = false;
+      window.addEventListener("scroll", function() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function() {
+          ticking = false;
+          scrub();
+        });
+      }, {
+        passive: true
+      });
+      window.addEventListener("resize", scrub);
+      scrub();
+      if (!window.IntersectionObserver) return;
+      var bands = Array.prototype.slice.call(document.querySelectorAll(".beat-case section.band, .beat-case section.sys2"));
+      bands.forEach(function(band) {
+        var prev = band.previousElementSibling || band.parentElement && band.parentElement.previousElementSibling;
+        if (!band.previousElementSibling && band.parentElement) {
+          var before = band.parentElement.previousElementSibling;
+          while (before && before.tagName === "SCRIPT") before = before.previousElementSibling;
+          prev = before;
+        }
+        if (band.classList.contains("brief") || prev && prev.classList && prev.classList.contains("seam")) return;
+        var svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("class", "bp-ecg");
+        svg.setAttribute("aria-hidden", "true");
+        var w = Math.max(320, Math.round(band.getBoundingClientRect().width));
+        var x = Math.round(w * .56);
+        svg.setAttribute("viewBox", "0 0 " + w + " 24");
+        var path = document.createElementNS(NS, "path");
+        path.setAttribute("d", "M0 20H" + x + "l10-4 10 4h14l6 4 10-24 10 22 6-2h18l12-6 12 6H" + w);
+        path.setAttribute("pathLength", "1");
+        svg.appendChild(path);
+        band.classList.add("bp-edge");
+        band.insertBefore(svg, band.firstChild);
+      });
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add("bp-beat-on");
+          io.unobserve(en.target);
+        });
+      }, {
+        rootMargin: "0px 0px -35% 0px",
+        threshold: 0
+      });
+      bands.forEach(function(b) {
+        if (b.querySelector(":scope > .bp-ecg")) io.observe(b);
+      });
+    })();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
