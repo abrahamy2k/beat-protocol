@@ -2182,6 +2182,7 @@
           if (set.some(function(o) {
             return o !== e && e.contains(o);
           })) return;
+          if (e.closest(".poster")) return;
           var cs = getComputedStyle(e);
           if (cs.display === "none" || cs.position === "absolute" || cs.position === "fixed" || cs.position === "sticky" || cs.transform !== "none") return;
           if (e.getBoundingClientRect().height < 2) return;
@@ -2245,6 +2246,32 @@
         if (!s.querySelector('rect[x="15"][y="7"][height="10"]')) return;
         s.innerHTML = m.split("{id}").join("tier-r" + ++n);
       });
+    })();
+    (function() {
+      var sec = document.querySelector(".beat-case .poster");
+      if (!sec || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var i = 0;
+      sec.querySelectorAll(".poster__text .h2, .poster__text .body").forEach(function(el) {
+        var words = el.textContent.trim().split(/\s+/);
+        el.textContent = "";
+        words.forEach(function(w, k) {
+          var s = document.createElement("span");
+          s.className = "pw";
+          s.textContent = w;
+          s.style.setProperty("--i", i++);
+          el.appendChild(s);
+          if (k < words.length - 1) el.appendChild(document.createTextNode(" "));
+        });
+      });
+      sec.classList.add("bp-wait");
+      var io = new IntersectionObserver(function(en) {
+        if (!en[0].isIntersecting) return;
+        sec.classList.add("bp-in");
+        io.disconnect();
+      }, {
+        threshold: .35
+      });
+      io.observe(sec);
     })();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
