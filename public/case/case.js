@@ -2239,6 +2239,13 @@
       window.addEventListener("resize", scrub);
       scrub();
     })();
+    (function() {
+      var n = 0, m = '<defs><clipPath id="{id}"><circle cx="12" cy="12" r="10.6"/></clipPath></defs><circle cx="12" cy="12" r="12" fill="#e8e8e8"/><circle cx="12" cy="12" r="10.6" fill="#a9a9d6"/><g clip-path="url(#{id})"><g transform="rotate(20 12 12)" fill="#03040f"><rect x="-4.5" y="-6" width="1.9" height="36"/><rect x="-1.5" y="-6" width="1.9" height="36"/><rect x="1.5" y="-6" width="1.9" height="36"/><rect x="4.5" y="-6" width="1.9" height="36"/><rect x="7.5" y="-6" width="1.9" height="36"/><rect x="10.5" y="-6" width="1.9" height="36"/><rect x="13.5" y="-6" width="1.9" height="36"/><rect x="16.5" y="-6" width="1.9" height="36"/><rect x="19.5" y="-6" width="1.9" height="36"/><rect x="22.5" y="-6" width="1.9" height="36"/><rect x="25.5" y="-6" width="1.9" height="36"/></g></g>';
+      document.querySelectorAll(".beat-case svg").forEach(function(s) {
+        if (!s.querySelector('rect[x="15"][y="7"][height="10"]')) return;
+        s.innerHTML = m.split("{id}").join("tier-r" + ++n);
+      });
+    })();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
