@@ -2107,6 +2107,38 @@
       }).observe(root.querySelector(".xt__piece"));
     })();
     (function() {
+      var tile = document.querySelector(".beat-case .bt--coin");
+      if (!tile) return;
+      var img = tile.querySelector(":scope > img");
+      if (!img) return;
+      var fx = document.createElement("span"), flip = document.createElement("i");
+      fx.className = "coin-fx";
+      fx.appendChild(flip);
+      img.parentNode.insertBefore(fx, img);
+      flip.appendChild(img);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      tile.addEventListener("pointermove", function(e) {
+        if (e.pointerType !== "mouse") return;
+        var r = fx.getBoundingClientRect();
+        var dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+        var dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+        fx.style.setProperty("--cx", (dx * 16).toFixed(1) + "deg");
+        fx.style.setProperty("--cy", (-dy * 16).toFixed(1) + "deg");
+      });
+      tile.addEventListener("pointerleave", function() {
+        fx.style.removeProperty("--cx");
+        fx.style.removeProperty("--cy");
+      });
+      fx.addEventListener("click", function() {
+        flip.classList.remove("is-flip");
+        void flip.offsetWidth;
+        flip.classList.add("is-flip");
+      });
+      flip.addEventListener("animationend", function(e) {
+        if (e.animationName.indexOf("coin-flip") > -1) flip.classList.remove("is-flip");
+      });
+    })();
+    (function() {
       if (!window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       var SEL = [ ".wrap > *", ".wrap > .grid > *", ".sys2__wrap > *", ".sys2__grid > *", ".sys2__lab > *", ".figures > li", ".bets > li", ".method__ex > li", ".sys2__type > li" ];
       var found = [];
