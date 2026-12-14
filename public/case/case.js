@@ -2106,6 +2106,50 @@
         threshold: [ 0, .35, .7 ]
       }).observe(root.querySelector(".xt__piece"));
     })();
+    (function() {
+      if (!window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var SEL = [ ".wrap > *", ".wrap > .grid > *", ".sys2__wrap > *", ".sys2__grid > *", ".sys2__lab > *", ".figures > li", ".bets > li", ".method__ex > li", ".sys2__type > li" ];
+      var found = [];
+      document.querySelectorAll(".beat-case section").forEach(function(sec) {
+        var set = [];
+        SEL.forEach(function(s) {
+          sec.querySelectorAll(s).forEach(function(e) {
+            if (set.indexOf(e) < 0) set.push(e);
+          });
+        });
+        set.forEach(function(e) {
+          if (set.some(function(o) {
+            return o !== e && e.contains(o);
+          })) return;
+          var cs = getComputedStyle(e);
+          if (cs.display === "none" || cs.position === "absolute" || cs.position === "fixed" || cs.position === "sticky" || cs.transform !== "none") return;
+          if (e.getBoundingClientRect().height < 2) return;
+          found.push(e);
+        });
+      });
+      found.forEach(function(e) {
+        e.setAttribute("data-rv", "");
+      });
+      var io = new IntersectionObserver(function(entries) {
+        var i = 0;
+        entries.forEach(function(en) {
+          if (!en.isIntersecting) return;
+          en.target.style.setProperty("--rv-d", Math.min(i++, 5) * 90 + "ms");
+          en.target.classList.add("rv-in");
+          io.unobserve(en.target);
+          setTimeout(function() {
+            en.target.removeAttribute("data-rv");
+            en.target.style.removeProperty("--rv-d");
+          }, 1600);
+        });
+      }, {
+        rootMargin: "0px 0px -8% 0px",
+        threshold: .08
+      });
+      found.forEach(function(e) {
+        io.observe(e);
+      });
+    })();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
