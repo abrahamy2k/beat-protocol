@@ -1,10 +1,12 @@
 import TokenUSDC from "@web3icons/react/icons/tokens/TokenUSDC";
 import TokenUSDT from "@web3icons/react/icons/tokens/TokenUSDT";
+import { useId } from "react";
 import type { TokenSymbol } from "@/lib/swap";
 
 type Props = { symbol: TokenSymbol; size?: number };
 
 export function TokenIcon({ symbol, size = 24 }: Props) {
+  const clip = useId();
   const common = { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true } as const;
 
   if (symbol === "BEAT") {
@@ -25,12 +27,23 @@ export function TokenIcon({ symbol, size = 24 }: Props) {
   }
 
   if (symbol === "TIER") {
+    // Lavender disc with ink stripes on a bone rim.
     return (
       <svg {...common}>
-        <circle cx="12" cy="12" r="12" fill="var(--color-text-primary)" />
-        <rect x="6" y="13" width="3" height="4" fill="var(--color-text-on-accent)" />
-        <rect x="10.5" y="10" width="3" height="7" fill="var(--color-text-on-accent)" />
-        <rect x="15" y="7" width="3" height="10" fill="var(--color-text-on-accent)" />
+        <defs>
+          <clipPath id={clip}>
+            <circle cx="12" cy="12" r="10.6" />
+          </clipPath>
+        </defs>
+        <circle cx="12" cy="12" r="12" fill="var(--bone-100)" />
+        <circle cx="12" cy="12" r="10.6" fill="var(--lavender-300)" />
+        <g clipPath={`url(#${clip})`}>
+          <g transform="rotate(20 12 12)">
+            {Array.from({ length: 11 }, (_, i) => (
+              <rect key={i} x={-4.5 + i * 3} y={-6} width={1.9} height={36} fill="var(--ink-950)" />
+            ))}
+          </g>
+        </g>
       </svg>
     );
   }

@@ -9,10 +9,10 @@ import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import {
   CheckIcon,
-  ChevronDownIcon,
   ExternalIcon,
 } from "@/components/ui/icons";
-import { NetworkBadge } from "@/components/ui/NetworkBadge";
+import { NetworkMenu } from "@/components/staking/NetworkMenu";
+import { NETWORKS } from "@/lib/staking";
 import { Segmented } from "@/components/ui/Segmented";
 import { SummaryRow as Row } from "@/components/ui/SummaryRow";
 import { formatNumber, formatUsd } from "@/lib/format";
@@ -21,6 +21,7 @@ import { useWallet } from "@/components/wallet/WalletContext";
 
 const SHARE_PRICE = 2.47;
 const MIN_DEPOSIT = 10;
+const ETH = NETWORKS[0];
 const TABS = ["Deposit", "Withdraw"] as const;
 
 type Tab = (typeof TABS)[number];
@@ -100,11 +101,14 @@ export function DepositPanel() {
         <h2 className="t-label-display whitespace-nowrap text-secondary">
           {tab === "Deposit" ? `Deposit ${stable}` : "Withdraw"}
         </h2>
-        <span className="t-label-sm flex items-center gap-2 whitespace-nowrap text-primary">
-          <NetworkBadge id="eth" size={16} />
-          ETH Mainnet
-          <ChevronDownIcon size={16} />
-        </span>
+        <NetworkMenu
+          value={ETH}
+          onChange={() => {}}
+          networks={[ETH]}
+          showApy={false}
+          note="The TIER Vault runs on ETH Mainnet only."
+          disabled={busy}
+        />
       </header>
 
       <AnimatePresence mode="wait" initial={false}>
