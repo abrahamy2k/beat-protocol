@@ -2129,14 +2129,17 @@
         fx.style.removeProperty("--cx");
         fx.style.removeProperty("--cy");
       });
-      fx.addEventListener("click", function() {
-        flip.classList.remove("is-flip");
-        void flip.offsetWidth;
-        flip.classList.add("is-flip");
-      });
-      flip.addEventListener("animationend", function(e) {
-        if (e.animationName.indexOf("coin-flip") > -1) flip.classList.remove("is-flip");
-      });
+      function down() {
+        flip.classList.add("is-down");
+        fx.classList.add("is-down");
+      }
+      function up() {
+        flip.classList.remove("is-down");
+        fx.classList.remove("is-down");
+      }
+      fx.addEventListener("pointerdown", down);
+      window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", up);
     })();
     (function() {
       if (!window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
