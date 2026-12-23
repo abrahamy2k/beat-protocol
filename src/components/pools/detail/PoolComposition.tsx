@@ -21,9 +21,10 @@ export function PoolComposition() {
   return (
     <div className="flex flex-col gap-6 rounded-lg bg-surface p-4 sm:p-6">
       <div className="flex flex-col gap-3">
-        <div className="t-data-sm flex justify-between text-secondary">
-          {rows.map((row) => (
-            <span key={row.token}>
+        <div className="t-data-sm flex justify-between text-primary">
+          {rows.map((row, index) => (
+            <span key={row.token} className="flex items-center gap-1.5">
+              <span aria-hidden="true" className={`size-2 rounded-full ${index === 0 ? "bg-accent" : "bg-field"}`} />
               {row.token} {formatPercent(row.weight)}
             </span>
           ))}
@@ -34,7 +35,7 @@ export function PoolComposition() {
           className="flex h-3 gap-1"
         >
           <span className="h-full rounded-[2px] bg-accent" style={{ width: `${rows[0].weight * 100}%` }} />
-          <span className="h-full flex-1 rounded-[2px] bg-[var(--lavender-300)]" />
+          <span className="h-full flex-1 rounded-[2px] bg-field" />
         </div>
       </div>
 
