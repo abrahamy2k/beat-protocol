@@ -25,6 +25,8 @@ type Props = {
   output?: number;
   error?: string;
   disabled?: boolean;
+  /** Turns typed or pasted text into the field value. Defaults to the swap screen's sanitizer. */
+  parse?: (raw: string) => string;
 };
 
 /** Long amounts step down in size so they are never cut off. Eight characters fit at full size. */
@@ -47,6 +49,7 @@ export function AmountField({
   output,
   error,
   disabled,
+  parse = sanitizeAmount,
 }: Props) {
   const id = useId();
   const [focused, setFocused] = useState(false);
@@ -80,7 +83,7 @@ export function AmountField({
                 value={value}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? `${id}-error` : undefined}
-                onChange={(event) => onChange(sanitizeAmount(event.target.value))}
+                onChange={(event) => onChange(parse(event.target.value))}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
                 style={{ outline: "none", fontSize }}
@@ -134,7 +137,7 @@ export function AmountField({
                   key={text}
                   type="button"
                   disabled={disabled}
-                  onClick={() => onChange(sanitizeAmount(String(Math.floor(balance * (share as number) * 100) / 100)))}
+                  onClick={() => onChange(parse(String(Math.floor(balance * (share as number) * 100) / 100)))}
                   className="tap-target t-label-sm h-5 rounded-xs bg-chip px-2 text-primary transition-colors hover:bg-accent hover:text-on-accent disabled:pointer-events-none"
                 >
                   {text}
