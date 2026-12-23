@@ -38,7 +38,7 @@ export function isStable(token: TokenSymbol): token is Stable {
   return token === "USDC" || token === "USDT";
 }
 
-function reserve(token: TokenSymbol) {
+export function reserve(token: TokenSymbol) {
   return isStable(token) ? POOL_DEPTH_USD : ASSET_RESERVES[token];
 }
 
