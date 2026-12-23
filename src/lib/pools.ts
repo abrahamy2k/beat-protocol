@@ -207,7 +207,7 @@ function dailyTvl(pool: Pool) {
   const rand = random(SEEDS[pool.id] + 101);
   const days = 364;
   const walk: number[] = [0];
-  for (let i = 1; i < days; i++) walk.push(walk[i - 1] + (rand() - 0.5) * 0.03);
+  for (let i = 1; i < days; i++) walk.push(walk[i - 1] + (rand() - 0.5) * 0.012);
   const drift = walk[days - 1];
   return walk.map((w, i) => {
     const x = i / (days - 1);
