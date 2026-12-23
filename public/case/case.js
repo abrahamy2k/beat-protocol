@@ -297,7 +297,6 @@
       }
       var hero = one(".sys2__hero"), anno = one("[data-anno]"), hl = one(".sys2__hl");
       var pop = one("[data-pop]"), resetBtn = one("[data-reset]"), status = one("[data-status]"), pickOut = one("[data-pick]"), bar = one(".sys2__bar");
-      var tag = one(".sys2__hero-tag");
       if (!hero || !anno || !hl || !pop || !resetBtn || !bar) return;
       var WORDS = [ "", "Chip", "Decimals", "Number", "Surface", "Corner" ];
       var PROP = [ "", "--color-bg-canvas", "--color-text-secondary", "--color-text-primary", "--color-bg-field", "--radius-md" ];
@@ -452,7 +451,7 @@
         var hr = hero.getBoundingClientRect(), ar = anno.getBoundingClientRect(), pr = one(".sys2__pin-dot", pin).getBoundingClientRect();
         var shift = parseFloat(anno.style.getPropertyValue("--sys2-shift")) || 0;
         var ay = ar.top - hr.top - shift;
-        var ox = parseFloat(getComputedStyle(anno).getPropertyValue("--ox")), oy = parseFloat(getComputedStyle(anno).getPropertyValue("--oy"));
+        var oy = parseFloat(getComputedStyle(anno).getPropertyValue("--oy"));
         var pw = pop.offsetWidth, ph = pop.offsetHeight, m = 12;
         var cx = pr.left - ar.left + pr.width / 2;
         var left = Math.round(Math.min(Math.max(cx - pw / 2, m - (ar.left - hr.left)), hr.width - m - pw - (ar.left - hr.left)));
@@ -1607,7 +1606,7 @@
         var sold = el.querySelector("[data-sold]"), bought = el.querySelector("[data-bought]");
         var out = el.querySelector(".af--out"), oUsd = el.querySelector("[data-ousd]"), oBal = el.querySelector("[data-obal]"), roll = roller(el.querySelector("[data-oint]"), el.querySelector("[data-odec]"), old ? "0.0" : "0");
         var states = el.parentNode.querySelector(".sp__states"), quote = el.parentNode.querySelector("[data-quote]");
-        var status = "idle", focused = false, timer = null;
+        var status = "idle", focused = false;
         var tok = {
           sell: "BEAT",
           buy: "USDC"
@@ -1705,7 +1704,7 @@
           };
           status = "pending";
           render();
-          timer = setTimeout(function() {
+          setTimeout(function() {
             S.balances.BEAT -= doneSwap.sold;
             S.balances.USDC += doneSwap.bought;
             sold.textContent = formatNumber(doneSwap.sold);
@@ -1886,7 +1885,7 @@
         demoRan = true;
         demoOn = true;
         kept.af.classList.add("is-demo");
-        var t = 0, steps = [ [ 500, "1" ], [ 640, "10" ], [ 770, "100" ], [ 930, "1000" ], [ 2300, "10000" ], [ 3900, "1000" ], [ 5200, null ] ];
+        var steps = [ [ 500, "1" ], [ 640, "10" ], [ 770, "100" ], [ 930, "1000" ], [ 2300, "10000" ], [ 3900, "1000" ], [ 5200, null ] ];
         steps.forEach(function(s) {
           demoTimers.push(setTimeout(function() {
             if (s[1] === null) stopDemo(); else type(s[1]);
@@ -2060,7 +2059,7 @@
         holdFor(4e3);
         try {
           spine.setPointerCapture(e.pointerId);
-        } catch (_) {}
+        } catch {}
       });
       spine.addEventListener("pointermove", function(e) {
         if (e.buttons) {

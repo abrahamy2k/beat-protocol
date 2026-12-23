@@ -11,7 +11,7 @@ import { poolLabel, positionValue, quoteRemoveLiquidity } from "@/lib/pools";
 import { NETWORK_FEE_USD } from "@/lib/swap";
 import { usePool } from "./PoolContext";
 import { TipRow } from "./TipRow";
-import { FailureNotice, PendingNotice, SuccessView, WrongNetworkNotice } from "./TxParts";
+import { FailureNotice, PanelFooter, PendingNotice, SuccessView, WrongNetworkNotice } from "./TxParts";
 
 type Phase =
   | { kind: "form" }
@@ -195,18 +195,23 @@ export function RemoveLiquidity({ onBusyChange, onAdd }: { onBusyChange: (busy: 
         </dl>
       </div>
 
-      <div className="flex flex-col gap-4 border-t border-line p-4">
-        {wrongNetwork && <WrongNetworkNotice pair={poolLabel(pool)} />}
-        {phase.kind === "wallet" && (
-          <Alert title="Confirm in your wallet">
-            {`Burning ${formatNumber(out.lpTokens)} LP tokens for ${formatNumber(out.base)} ${pool.base} and ${formatNumber(out.quote)} ${pool.quote}.`}
-          </Alert>
-        )}
-        {phase.kind === "pending" && <PendingNotice title="Removing liquidity" hash={phase.hash} />}
-        {(phase.kind === "rejected" || phase.kind === "failed") && <FailureNotice kind={phase.kind} action="Your position is unchanged." />}
-        {phase.kind === "form" && !wrongNetwork && connected && (
-          <Alert title="No lockup">Withdraw any time. What you get back follows the price, so it can differ from what you put in.</Alert>
-        )}
+      <PanelFooter
+        notices={
+          <>
+            {wrongNetwork && <WrongNetworkNotice pair={poolLabel(pool)} />}
+            {phase.kind === "wallet" && (
+              <Alert title="Confirm in your wallet">
+                {`Burning ${formatNumber(out.lpTokens)} LP tokens for ${formatNumber(out.base)} ${pool.base} and ${formatNumber(out.quote)} ${pool.quote}.`}
+              </Alert>
+            )}
+            {phase.kind === "pending" && <PendingNotice title="Removing liquidity" hash={phase.hash} />}
+            {(phase.kind === "rejected" || phase.kind === "failed") && <FailureNotice kind={phase.kind} action="Your position is unchanged." />}
+            {phase.kind === "form" && !wrongNetwork && connected && (
+              <Alert title="No lockup">Withdraw any time. What you get back follows the price, so it can differ from what you put in.</Alert>
+            )}
+          </>
+        }
+      >
         {connected ? (
           <Button disabled={cta.disabled} onClick={cta.action} aria-busy={busy}>
             {cta.label}
@@ -215,7 +220,7 @@ export function RemoveLiquidity({ onBusyChange, onAdd }: { onBusyChange: (busy: 
         ) : (
           <Button onClick={openConnect}>Connect wallet</Button>
         )}
-      </div>
+      </PanelFooter>
     </>
   );
 }

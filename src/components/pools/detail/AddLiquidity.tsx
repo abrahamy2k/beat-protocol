@@ -13,7 +13,7 @@ import { baseForQuote, poolLabel, positionValue, quoteAddLiquidity, totalApr } f
 import { NETWORK_FEE_USD, SLIPPAGE, USD_PRICE } from "@/lib/swap";
 import { usePool } from "./PoolContext";
 import { TipRow } from "./TipRow";
-import { FailureNotice, PendingNotice, StepList, SuccessView, WrongNetworkNotice, type StepItem } from "./TxParts";
+import { FailureNotice, PanelFooter, PendingNotice, StepList, SuccessView, WrongNetworkNotice, type StepItem } from "./TxParts";
 
 type Phase =
   | { kind: "form" }
@@ -224,23 +224,28 @@ export function AddLiquidity({ onBusyChange }: { onBusyChange: (busy: boolean) =
         </dl>
       </div>
 
-      <div className="flex flex-col gap-4 border-t border-line p-4">
-        {showSteps && <StepList steps={steps} />}
-        {wrongNetwork && <WrongNetworkNotice pair={poolLabel(pool)} />}
-        {phase.kind === "pending" && <PendingNotice title={phase.step === "add" ? "Adding liquidity" : pendingLabels[phase.step]} hash={phase.hash} />}
-        {phase.kind === "wallet" && (
-          <Alert title="Confirm in your wallet">
-            {phase.step === "add"
-              ? `Supplying ${formatNumber(base)} ${pool.base} and ${formatNumber(quote)} ${pool.quote}.`
-              : "Approve each token once so the pool can move exactly this amount."}
-          </Alert>
-        )}
-        {(phase.kind === "rejected" || phase.kind === "failed") && <FailureNotice kind={phase.kind} action="Try again when ready." />}
-        {phase.kind === "form" && !wrongNetwork && (
-          <Alert title="Price can move">
-            {`If the pool price moves more than ${formatPercent(SLIPPAGE)} before it lands, the transaction reverts and your tokens stay in your wallet.`}
-          </Alert>
-        )}
+      <PanelFooter
+        notices={
+          <>
+            {showSteps && <StepList steps={steps} />}
+            {wrongNetwork && <WrongNetworkNotice pair={poolLabel(pool)} />}
+            {phase.kind === "pending" && <PendingNotice title={phase.step === "add" ? "Adding liquidity" : pendingLabels[phase.step]} hash={phase.hash} />}
+            {phase.kind === "wallet" && (
+              <Alert title="Confirm in your wallet">
+                {phase.step === "add"
+                  ? `Supplying ${formatNumber(base)} ${pool.base} and ${formatNumber(quote)} ${pool.quote}.`
+                  : "Approve each token once so the pool can move exactly this amount."}
+              </Alert>
+            )}
+            {(phase.kind === "rejected" || phase.kind === "failed") && <FailureNotice kind={phase.kind} action="Try again when ready." />}
+            {phase.kind === "form" && !wrongNetwork && (
+              <Alert title="Price can move">
+                {`If the pool price moves more than ${formatPercent(SLIPPAGE)} before it lands, the transaction reverts and your tokens stay in your wallet.`}
+              </Alert>
+            )}
+          </>
+        }
+      >
         {cta ? (
           <Button disabled={cta.disabled} onClick={cta.action} aria-busy={busy}>
             {cta.label}
@@ -249,7 +254,7 @@ export function AddLiquidity({ onBusyChange }: { onBusyChange: (busy: boolean) =
         ) : (
           <Button onClick={openConnect}>Connect wallet</Button>
         )}
-      </div>
+      </PanelFooter>
     </>
   );
 }

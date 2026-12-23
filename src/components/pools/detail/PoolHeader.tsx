@@ -80,7 +80,7 @@ export function PoolHeader() {
             <button
               type="button"
               onClick={() => setInverted((state) => !state)}
-              aria-label={`Show the price of ${to} in ${from}`}
+              aria-label={`Price per 1 ${from}. Show the price of ${to} in ${from}`}
               className="tap-target t-data-sm flex items-center gap-1.5 self-start text-secondary transition-colors hover:text-primary"
             >
               per 1 {from}

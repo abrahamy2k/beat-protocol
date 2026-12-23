@@ -23,7 +23,7 @@ export function LiquidityPanel() {
   const wrong = connected && network !== "eth";
 
   return (
-    <section id={PANEL_ID} tabIndex={-1} aria-label={`${tab} liquidity, ${poolLabel(pool)}`} className="overflow-hidden rounded-lg bg-surface outline-offset-4">
+    <section id={PANEL_ID} tabIndex={-1} aria-label={`${tab} liquidity, ${poolLabel(pool)}`} className="overflow-clip rounded-lg bg-surface outline-offset-4">
       <header className="flex h-[52px] items-center justify-between gap-4 border-b border-line px-4">
         <h2 className="t-label-display whitespace-nowrap text-secondary">{tab === "Add" ? "Add liquidity" : "Remove liquidity"}</h2>
         <span className={`t-label-sm flex items-center gap-2 ${wrong ? "text-warning" : "text-primary"}`}>

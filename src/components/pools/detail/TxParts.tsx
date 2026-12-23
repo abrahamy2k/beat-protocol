@@ -94,6 +94,21 @@ export function WrongNetworkNotice({ pair }: { pair: string }) {
   );
 }
 
+/**
+ * Notices, then the action. In the phone sheet the action sticks to the bottom edge, so the
+ * next step stays in reach however long the form above it gets.
+ */
+export function PanelFooter({ notices, children }: { notices: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <>
+      <div className="flex flex-col gap-4 border-t border-line px-4 pt-4 empty:pt-0">{notices}</div>
+      <div className="sticky bottom-0 z-10 flex flex-col bg-[linear-gradient(to_top,var(--color-bg-surface)_calc(100%-16px),transparent)] p-4 lg:static">
+        {children}
+      </div>
+    </>
+  );
+}
+
 /** Confirmation view shared by add and remove. */
 export function SuccessView({
   title,
