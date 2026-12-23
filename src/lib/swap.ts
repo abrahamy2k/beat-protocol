@@ -44,6 +44,22 @@ export function reserve(token: TokenSymbol) {
   return isStable(token) ? POOL_DEPTH_USD : ASSET_RESERVES[token];
 }
 
+/** Depth of each asset and stable pool relative to BEAT/USDC, the deepest market. */
+const PAIR_DEPTH: Record<`${Asset}/${Stable}`, number> = {
+  "BEAT/USDC": 1,
+  "BEAT/USDT": 0.55,
+  "TIER/USDC": 0.4,
+  "TIER/USDT": 0.22,
+};
+
+/** Reserves of the pool that trades `from` against `to`, in that order. */
+export function pairReserves(from: TokenSymbol, to: TokenSymbol): [number, number] {
+  const asset = isStable(from) ? (isStable(to) ? null : to) : from;
+  const stable = isStable(from) ? from : isStable(to) ? to : null;
+  const depth = asset && stable ? PAIR_DEPTH[`${asset}/${stable}`] : 1;
+  return [reserve(from) * depth, reserve(to) * depth];
+}
+
 export type Quote = {
   from: TokenSymbol;
   to: TokenSymbol;
@@ -57,8 +73,7 @@ export type Quote = {
 };
 
 export function getQuote(from: TokenSymbol, to: TokenSymbol, amountIn: number): Quote {
-  const x = reserve(from);
-  const y = reserve(to);
+  const [x, y] = pairReserves(from, to);
   const fee = amountIn * SWAP_FEE;
   const net = Math.max(amountIn - fee, 0);
   const amountOut = (y * net) / (x + net);

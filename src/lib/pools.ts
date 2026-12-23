@@ -1,7 +1,7 @@
 // Mock liquidity pools. Reserves come from the swap model, so a pool here and a quote on the
 // swap screen always agree. Volumes, fees and positions are demo data.
 
-import { reserve, SWAP_FEE, USD_PRICE, type Asset, type Stable } from "./swap";
+import { pairReserves, SWAP_FEE, USD_PRICE, type Asset, type Stable } from "./swap";
 
 export type PoolId = "beat-usdc" | "beat-usdt" | "tier-usdc" | "tier-usdt";
 
@@ -46,7 +46,8 @@ const INCENTIVE_APR: Record<PoolId, number> = {
 };
 
 function makePool(id: PoolId, base: Asset, quote: Stable): Pool {
-  const reserves = { base: reserve(base), quote: reserve(quote) };
+  const [baseReserve, quoteReserve] = pairReserves(base, quote);
+  const reserves = { base: baseReserve, quote: quoteReserve };
   const tvlUsd = reserves.base * USD_PRICE[base] + reserves.quote * USD_PRICE[quote];
   const volume7dUsd = VOLUME_7D[id];
   return {

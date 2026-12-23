@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PoolsTable, type ListStatus } from "./PoolsTable";
 import { YourPositions } from "./YourPositions";
 import { INITIAL_POSITIONS, type LpPosition } from "@/lib/pools";
+import { useWallet } from "@/components/wallet/WalletContext";
 
 /** How long a retry shows the loading rows before the pools come back. */
 const RETRY_MS = 900;
@@ -34,7 +35,9 @@ export function PoolsIndex() {
     timer.current = window.setTimeout(() => setStatus("ready"), RETRY_MS);
   }, []);
 
-  const held = useMemo(() => new Set(positions.map((p) => p.poolId)), [positions]);
+  const { connected } = useWallet();
+  // Without a wallet nothing is held, so no row says "Your pool" or "Manage".
+  const held = useMemo(() => new Set(connected ? positions.map((p) => p.poolId) : []), [connected, positions]);
 
   return (
     <>
