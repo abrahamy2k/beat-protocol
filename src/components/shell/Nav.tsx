@@ -9,9 +9,9 @@ import { LogoMark } from "@/components/ui/Logo";
 type Item = { label: string; short: string; href?: string; icon: ComponentType<{ size?: number }> };
 
 const ITEMS: Item[] = [
-  { label: "Dashboard", short: "Home", icon: DashboardIcon },
+  { label: "Dashboard", short: "Home", href: "/dashboard", icon: DashboardIcon },
   { label: "Trade", short: "Trade", href: "/trade/swap", icon: TradeIcon },
-  { label: "Liquidity Pools", short: "Pools", icon: PoolsIcon },
+  { label: "Liquidity Pools", short: "Pools", href: "/pools", icon: PoolsIcon },
   { label: "Vaults", short: "Vaults", href: "/vaults/tier", icon: VaultsIcon },
   { label: "Staking", short: "Staking", href: "/staking/beat", icon: StakingIcon },
 ];
