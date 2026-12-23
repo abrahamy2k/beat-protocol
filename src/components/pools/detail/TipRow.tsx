@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { InfoTip } from "./InfoTip";
+import { InfoTip } from "@/components/ui/InfoTip";
 
 /** A panel summary line, like SummaryRow, whose info icon opens a real definition. */
 export function TipRow({ label, tip, children }: { label: string; tip?: ReactNode; children: ReactNode }) {

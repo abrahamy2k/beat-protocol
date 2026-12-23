@@ -23,6 +23,9 @@ DeFi apps tend to show the rate first and the lockup and fees after the click. B
 | Swap | `/trade/swap` | Swap BEAT or TIER against USDC or USDT. Quotes come from a constant product formula with a 0.30% fee: rate, price impact, minimum received at 0.5% slippage and network fee. Price impact above 5% turns the button into "Swap anyway". Candle chart with six intervals and 7 and 25 period moving averages. |
 | Staking | `/staking/beat` | Stake BEAT on one of four networks. Start a 14 day cooldown on any part of it. The panel shows the date it becomes withdrawable and that no rewards accrue meanwhile, and lets you cancel. Withdraw stays disabled until that date, which the demo never reaches. |
 | Vault | `/vaults/tier` | Deposit USDC or USDT in two signatures, Approve then Deposit, with a 10 USDC minimum and a balance check. The 45 to 60 day lock is stated before the deposit. Share price chart with six timeframes, readable with the arrow keys. |
+| Dashboard | `/dashboard` | Portfolio home for the connected wallet: net worth with a timeframe chart (deposits are labelled so they never read as performance), allocation across wallet, staking, vault and liquidity, every position with its rate and rewards, and Claim all in two signatures with pending, rejected and success states. Disconnected, empty, loading and error states are reachable. |
+| Liquidity Pools | `/pools` | Protocol totals, your positions, and every pool with TVL, 24 hour volume and APR split into fees and BEAT incentives. Sort, search by token and filter to incentivised pools. |
+| Pool detail | `/pools/[id]` | Price, TVL, volume and APR, a TVL, volume and fees chart, pool composition and your position. Add liquidity with both amounts locked to the pool ratio, exact amount approvals that are skipped when already granted, and the full wallet sequence; remove any share with the fees paid out. A labelled demo wallet control reaches the rejected, failed and wrong network states. |
 | Wallet | all pages | A simulated connect dialog and an avatar drawn from the wallet address, the same on every screen. |
 
 `/` is the landing page. `/embed/*` serves single panels framed for the case study's videos. `/lab/*` holds two sandboxes, for the chart and the avatars.
@@ -81,6 +84,8 @@ npm install
 npm run dev
 ```
 
+Checks: `npm run typecheck`, `npx eslint src`, `npm test` and `npm run build`. CI runs all four on every push and pull request.
+
 Open http://localhost:3000. There are no environment variables or API keys.
 
 ```bash
@@ -91,11 +96,11 @@ npm run lint       # ESLint
 
 ## Known gaps
 
-- No automated tests or CI yet.
-- No rejected or failed transaction states; every action succeeds.
-- Balances are kept per panel, so a swap does not change the staking or vault balance.
+- Unit tests cover the pool, swap and amount maths only; there are no component or end to end tests yet.
+- Staking, vault and swap still succeed on every action; only the dashboard and pool flows show rejected and failed states.
+- Balances are kept per screen, so a swap does not change the staking, vault or pool balances.
 - Pool reserves do not move after a swap.
-- The slippage setting is fixed at 0.5% and the explorer links do not lead anywhere.
+- The swap slippage setting is fixed at 0.5% and the explorer links on staking, vault and swap do not lead anywhere yet.
 
 ## Licence
 

@@ -1,5 +1,5 @@
 import { compactUsd, protocolTotals } from "./pool-list";
-import { InfoTip } from "./InfoTip";
+import { InfoTip } from "@/components/ui/InfoTip";
 import { formatUsd } from "@/lib/format";
 
 const totals = protocolTotals();

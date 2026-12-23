@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useMemo, useState, type ReactNode } from "react";
-import { InfoTip } from "./InfoTip";
+import { InfoTip } from "@/components/ui/InfoTip";
 import { PairIcons } from "./PairIcons";
 import { compactUsd, DEFAULT_SORT, nextSort, SORT_LABEL, totalApr, visiblePools, type Sort, type SortKey } from "./pool-list";
 import { Button } from "@/components/ui/Button";

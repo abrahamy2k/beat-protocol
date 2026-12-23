@@ -8,7 +8,7 @@ import { CheckerStrip } from "@/components/ui/Section";
 import { formatNumber, formatPercent, formatUsd } from "@/lib/format";
 import { splitCompactUsd } from "@/lib/pool-format";
 import { poolLabel, poolPrice, totalApr, type Pool } from "@/lib/pools";
-import { InfoTip } from "./InfoTip";
+import { InfoTip } from "@/components/ui/InfoTip";
 import { usePool } from "./PoolContext";
 
 /** Two token marks, the quote tucked behind the base. */

@@ -55,7 +55,7 @@ export default async function PoolPage({ params }: PageProps<"/pools/[id]">) {
 
   return (
     <PoolProvider poolId={pool.id}>
-      <TopBar parent="Liquidity Pools" current={label} />
+      <TopBar parent="Liquidity Pools" parentHref="/pools" current={label} />
       <div className="flex flex-1">
         <Subnav items={SECTIONS} />
 

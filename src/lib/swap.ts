@@ -1,3 +1,5 @@
+import { parseAmountInput } from "./amount";
+
 // Mock constant product pools, one per asset against the stables. Sized so the numbers match
 // the design: selling 1,000 BEAT returns 1,463.83 USDC with 0.12% price impact.
 // TIER trades at its vault share price in a pool of the same depth. USDC and USDT are 1:1.
@@ -72,10 +74,7 @@ export function getQuote(from: TokenSymbol, to: TokenSymbol, amountIn: number): 
   };
 }
 
-/** Keeps digits and a single dot, at most six decimals. "1,2a3.4567891" becomes "123.456789". */
+/** Normalises typed or pasted amounts, so "46,553.90" reads as 46553.90. See parseAmountInput. */
 export function sanitizeAmount(input: string) {
-  const cleaned = input.replace(/,/g, ".").replace(/[^\d.]/g, "");
-  const [int, ...rest] = cleaned.split(".");
-  if (rest.length === 0) return int;
-  return `${int}.${rest.join("").slice(0, 6)}`;
+  return parseAmountInput(input, 6);
 }
