@@ -24,9 +24,34 @@
           threshold: [ 0, ratio, Math.min(1, ratio + .25) ]
         }).observe(el);
       }
+      function near(el, cb) {
+        if (!hasIO) {
+          cb();
+          return;
+        }
+        var io = new IntersectionObserver(function(entries) {
+          if (!entries.some(function(e) { return e.isIntersecting; })) return;
+          io.disconnect();
+          cb();
+        }, {
+          rootMargin: "800px 0px"
+        });
+        io.observe(el);
+      }
       all(".vid").forEach(function(box) {
         var v = box.querySelector("video"), b = box.querySelector(".vid__btn");
         if (!v || !b) return;
+        near(v, function() {
+          var poster = v.getAttribute("data-poster");
+          if (!poster) return;
+          v.removeAttribute("data-poster");
+          var img = new Image();
+          img.onload = img.onerror = function() {
+            v.poster = poster;
+            v.preload = "metadata";
+          };
+          img.src = poster;
+        });
         v.removeAttribute("controls");
         b.hidden = false;
         var paused = RM.matches, visible = false;
